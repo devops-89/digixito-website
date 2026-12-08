@@ -38,6 +38,8 @@ const Navbar = () => {
     setOpenMenu(false);
   };
 
+  const isProjectDetail =
+    pathname.startsWith("/projects/") && pathname !== "/projects";
   const isOverlay =
     pathname === "/" ||
     pathname.startsWith("/case-studies") ||
@@ -72,11 +74,13 @@ const Navbar = () => {
           right: 0,
           zIndex: 1100,
           transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-          backgroundColor: isScrolled
-            ? "rgba(255, 255, 255, 0.8)"
-            : isOverlay
-              ? "transparent"
-              : COLORS.WHITE,
+          backgroundColor: isProjectDetail
+            ? "#04080C"
+            : isScrolled
+              ? "rgba(255, 255, 255, 0.8)"
+              : isOverlay
+                ? "transparent"
+                : COLORS.WHITE,
           backdropFilter: isScrolled ? "blur(12px)" : "none",
           boxShadow: isScrolled
             ? "0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"

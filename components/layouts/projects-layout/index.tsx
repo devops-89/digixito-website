@@ -3,7 +3,7 @@ import { OLD_PROJECTS_DATA, PROJECTS_TABS_DATA } from "@/utils/constant";
 import { kessel, monument } from "@/utils/fonts";
 import { Box, Container, Grid, Tab, Tabs, Typography } from "@mui/material";
 import React, { useState } from "react";
-import ProjectCard2 from "../home-layout/components/ProjectCard2";
+import ProjectCard3 from "../home-layout/components/ProjectCard3";
 import { COLORS, PROJECTS_DEPARTMENT } from "@/utils/enum";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -60,7 +60,7 @@ const ProjectsLayout = () => {
           <AnimatePresence mode="wait">
             {filteredProjects.map((val, i) => (
               <Grid
-                size={{ xs: 12, md: 4 }}
+                size={{ xs: 12, md: 6 }}
                 key={val.slug}
                 component={motion.div}
                 layout
@@ -69,7 +69,7 @@ const ProjectsLayout = () => {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
               >
-                <ProjectCard2 {...val} />
+                <ProjectCard3 {...val} />
               </Grid>
             ))}
           </AnimatePresence>

@@ -118,14 +118,15 @@ const Header2 = () => {
     setExpandedCategory((prev) => (prev === heading ? null : heading));
   };
 
+  const isFloatingHeader = pathname === "/" || pathname?.startsWith("/our-projects/");
+
   return (
     <Box
       sx={{
-        position: pathname === "/" ? "fixed" : "sticky",
-        top:
-          pathname === "/"
-            ? { xs: 12, sm: 16, md: 24, lg: 40 }
-            : { xs: 10, sm: 14, md: 20 },
+        position: isFloatingHeader ? "fixed" : "sticky",
+        top: isFloatingHeader
+          ? { xs: 12, sm: 16, md: 24, lg: 40 }
+          : { xs: 10, sm: 14, md: 20 },
         left: 0,
         right: 0,
         width: "100%",
@@ -135,8 +136,8 @@ const Header2 = () => {
         zIndex: 1000,
         pointerEvents: "none",
         boxSizing: "border-box",
-        mt: pathname === "/" ? 0 : { xs: "8px", sm: "14px", md: "20px" },
-        mb: pathname === "/" ? 0 : { xs: "12px", sm: "20px", md: "30px" },
+        mt: isFloatingHeader ? 0 : { xs: "8px", sm: "14px", md: "20px" },
+        mb: isFloatingHeader ? 0 : { xs: "12px", sm: "20px", md: "30px" },
       }}
     >
       <Container
