@@ -1,6 +1,7 @@
 import { Box, SxProps, Typography } from "@mui/material";
 import React from "react";
 import headingBanner from "@/homepage/heading-banner.png";
+import { COLORS } from "@/utils/enum";
 import { monument } from "@/utils/fonts";
 const ImageHeading = ({ title, sx }: { title: string; sx?: SxProps }) => {
   return (
@@ -29,6 +30,7 @@ const ImageHeading = ({ title, sx }: { title: string; sx?: SxProps }) => {
             fontWeight: 400,
             textAlign: "center",
             whiteSpace: "nowrap",
+            color: COLORS.BLACK,
             transform: "skew(10deg)",
           }}
         >

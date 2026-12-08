@@ -9,6 +9,8 @@ import { kessel, monument } from "@/utils/fonts";
 import { Box, Container, Grid, Stack, Typography } from "@mui/material";
 import Image from "next/image";
 import WorkCard from "./components/work-card";
+import WorkCard2 from "./components/WorkCard2";
+import WorkParallaxCards from "./components/WorkParallaxCards";
 
 const HowitWorks = () => {
   return (
@@ -29,15 +31,12 @@ const HowitWorks = () => {
 
       <Box
         sx={{
-          backgroundColor: "#222222",
-          height: "100%",
+          backgroundColor: "transparent",
           width: "100%",
           position: "relative",
           zIndex: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          py: 10,
+          pt: 10,
+          pb: 6,
         }}
       >
         <Container maxWidth="lg">
@@ -78,25 +77,12 @@ const HowitWorks = () => {
             We make sure your audience finds you everywhere from Google search
             results to the platforms they scroll every day.
           </Typography>
+        </Container>
 
-          <Grid container sx={{ mt: 3 }} spacing={3}>
-            {WORK_CARD_DATA.map((val, i) => (
-              <Grid
-                size={{ lg: 6, xs: 12, sm: 6 }}
-                key={i}
-                data-aos="fade-up"
-                data-aos-delay={i * 100}
-              >
-                <WorkCard
-                  title={val.title}
-                  description={val.description}
-                  img={val.img}
-                  number={val.number}
-                />
-              </Grid>
-            ))}
-          </Grid>
+        {/* Full-Width Single-Card-at-a-Time Parallax Stacking Showcase */}
+        <WorkParallaxCards cards={WORK_CARD_DATA} />
 
+        <Container maxWidth="lg">
           <Box sx={{ textAlign: "end", mt: 4 }}>
             <Image src={star} alt="" className="rotator spin" />
           </Box>

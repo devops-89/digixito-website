@@ -43,8 +43,18 @@ const Footer = () => {
     { Icon: YouTube, url: "https://www.youtube.com/@digixito" },
     { Icon: LinkedIn, url: "https://www.linkedin.com/company/digixito/" },
   ];
+  const isHomeDark = pathname === "/";
   return (
-    <Box sx={{ py: 10 }}>
+    <Box
+      sx={{
+        py: 10,
+        position: "relative",
+        zIndex: 3,
+        backgroundColor: isHomeDark ? "#04080C" : undefined,
+        color: isHomeDark ? COLORS.WHITE : undefined,
+        borderTop: isHomeDark ? "1px solid rgba(90, 175, 200, 0.14)" : undefined,
+      }}
+    >
       <Container maxWidth="lg">
         <Grid container alignItems={"center"} spacing={5}>
           <Grid size={{ lg: 6, xs: 12 }} sx={{ position: "relative" }}>
@@ -54,6 +64,7 @@ const Footer = () => {
                 fontSize: { lg: 28, xs: 20 },
                 fontWeight: 800,
                 mb: 2,
+                color: isHomeDark ? COLORS.WHITE : undefined,
               }}
             >
               oops! we’re out of box 😜❤️
@@ -69,7 +80,10 @@ const Footer = () => {
             >
               <Box
                 sx={{
-                  backgroundColor: COLORS.BLACK,
+                  backgroundColor: isHomeDark ? "#121318" : COLORS.BLACK,
+                  border: isHomeDark
+                    ? "1px solid rgba(255, 255, 255, 0.1)"
+                    : undefined,
                   width: { lg: 520, xs: 300, sm: 400 },
                   height: { lg: 520, xs: 300, sm: 400 },
                   borderRadius: "50%",
@@ -122,7 +136,10 @@ const Footer = () => {
           <Grid size={{ lg: 6, xs: 12 }}>
             <Box
               sx={{
-                backgroundColor: COLORS.BLACK,
+                backgroundColor: isHomeDark ? "#121318" : COLORS.BLACK,
+                border: isHomeDark
+                  ? "1px solid rgba(255, 255, 255, 0.1)"
+                  : undefined,
                 padding: "47px 60px",
                 borderRadius: "50px",
                 mt: 0.2,

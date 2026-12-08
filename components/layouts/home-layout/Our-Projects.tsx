@@ -5,11 +5,11 @@ import React from "react";
 import AnimatedProjectContainer from "./components/AnimatedProjectContainer";
 import Link from "next/link";
 
-const OurProjects = () => {
+const OurProjects = ({ darkMode = false }: { darkMode?: boolean }) => {
   return (
     <Box
       sx={{
-        backgroundColor: "#ffffff",
+        backgroundColor: darkMode ? "transparent" : "#ffffff",
         py: 10,
       }}
     >
@@ -22,6 +22,7 @@ const OurProjects = () => {
                 fontFamily: monument.style.fontFamily,
                 lineHeight: { xs: "50px", md: "80px" },
                 letterSpacing: "-1.52px",
+                color: darkMode ? COLORS.WHITE : COLORS.BLACK,
               }}
             >
               Our Curated{" "}
@@ -31,6 +32,7 @@ const OurProjects = () => {
                   fontFamily: monument.style.fontFamily,
                   lineHeight: { xs: "50px", md: "80px" },
                   letterSpacing: "-1.52px",
+                  color: darkMode ? "#379EE0" : COLORS.BLACK,
                 }}
                 component={"span"}
               >
@@ -57,7 +59,7 @@ const OurProjects = () => {
       </Container>
 
       {/* Full width animated scroll container */}
-      <AnimatedProjectContainer />
+      <AnimatedProjectContainer darkMode={darkMode} />
     </Box>
   );
 };

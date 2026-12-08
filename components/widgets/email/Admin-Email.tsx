@@ -117,7 +117,7 @@ const AdminEmail = ({ name, email, phone, message }: AdminEmailProps) => {
                           Regards,
                           <br />
                           <strong style={{ color: "#000000" }}>
-                            Employ Virtual
+                            Digixito
                           </strong>
                         </Text>
                       </td>

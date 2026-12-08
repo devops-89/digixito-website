@@ -6,7 +6,7 @@ import { OLD_PROJECTS_DATA } from "@/utils/constant";
 import AnimatedProjectCard from "./AnimatedProjectCard";
 import { monument } from "@/utils/fonts";
 
-const AnimatedProjectContainer = () => {
+const AnimatedProjectContainer = ({ darkMode = false }: { darkMode?: boolean }) => {
   const targetRef = useRef<HTMLDivElement>(null);
   const projects = OLD_PROJECTS_DATA; // Take first 5 projects for demo
 
@@ -26,7 +26,7 @@ const AnimatedProjectContainer = () => {
       sx={{
         position: "relative",
         height: `${projects.length * 100}vh`, // Height determines scroll duration
-        backgroundColor: "#EFEFEF", // Light gray background
+        backgroundColor: darkMode ? "transparent" : "#EFEFEF", // Transparent over dark mode background
       }}
     >
       <Box
@@ -52,6 +52,7 @@ const AnimatedProjectContainer = () => {
               index={index}
               total={projects.length}
               scrollYProgress={scrollYProgress}
+              darkMode={darkMode}
             />
           ))}
         </motion.div>

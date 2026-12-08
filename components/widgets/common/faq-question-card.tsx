@@ -14,9 +14,10 @@ import React, { SyntheticEvent, useState } from "react";
 
 interface FAQ_PROPS {
   data: FAQ_CARD_DATA[];
+  darkMode?: boolean;
 }
 
-const FaqQuestionCard = ({ data }: FAQ_PROPS) => {
+const FaqQuestionCard = ({ data, darkMode = false }: FAQ_PROPS) => {
   const [expanded, setExpanded] = useState<string | false>("panel1");
 
   const handleChange =
@@ -30,8 +31,9 @@ const FaqQuestionCard = ({ data }: FAQ_PROPS) => {
           key={i}
           sx={{
             boxShadow: "none",
-            borderTop: i === 0 ? "1px solid #000" : "none",
-            borderBottom: "1px solid #000",
+            backgroundColor: darkMode ? "transparent" : undefined,
+            borderTop: i === 0 ? `1px solid ${darkMode ? "rgba(255,255,255,0.16)" : "#000"}` : "none",
+            borderBottom: `1px solid ${darkMode ? "rgba(255,255,255,0.16)" : "#000"}`,
             borderRadius: 0,
             "& .Mui-paper": {
               borderRadius: 0,
@@ -58,16 +60,16 @@ const FaqQuestionCard = ({ data }: FAQ_PROPS) => {
           <AccordionSummary
             expandIcon={
               expanded === `panel${i + 1}` ? (
-                <Remove sx={{ color: COLORS.BLACK }} />
+                <Remove sx={{ color: darkMode ? "#4BBCE6" : COLORS.BLACK }} />
               ) : (
-                <Add sx={{ color: COLORS.BLACK }} />
+                <Add sx={{ color: darkMode ? COLORS.WHITE : COLORS.BLACK }} />
               )
             }
           >
             <Typography
               sx={{
                 fontFamily: kessel.style.fontFamily,
-                color: "#222",
+                color: darkMode ? COLORS.WHITE : "#222",
                 fontSize: { lg: 22, xs: 18 },
                 fontWeight: 500,
               }}
@@ -79,7 +81,7 @@ const FaqQuestionCard = ({ data }: FAQ_PROPS) => {
             <Typography
               sx={{
                 fontFamily: kessel.style.fontFamily,
-                color: "#222",
+                color: darkMode ? "rgba(255, 255, 255, 0.72)" : "#222",
                 fontSize: { lg: 17, xs: 15 },
                 fontWeight: 500,
                 lineHeight: "28.5px",

@@ -3,7 +3,7 @@ import { monument } from "@/utils/fonts";
 import { Box, Grid, Typography } from "@mui/material";
 import SecureConnectCard from "./common/secure-connect-card";
 
-const SecureConnect = () => {
+const SecureConnect = ({ darkMode = false }: { darkMode?: boolean }) => {
   return (
     <Box sx={{ mt: { xs: 6, md: 10 } }}>
       <Typography
@@ -26,6 +26,7 @@ const SecureConnect = () => {
               description={val.description}
               isButton={val.isButton}
               button={val.button}
+              darkMode={darkMode}
             />
           </Grid>
         ))}

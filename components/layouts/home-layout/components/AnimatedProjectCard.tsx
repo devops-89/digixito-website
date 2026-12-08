@@ -15,10 +15,12 @@ const AnimatedProjectCard = ({
   index,
   total,
   scrollYProgress,
+  darkMode = false,
 }: PROJECT_CARD_DATA_PROPS & {
   index?: number;
   total?: number;
   scrollYProgress?: MotionValue<number>;
+  darkMode?: boolean;
 }) => {
   const imageSrc = details?.heroImage || img;
 
@@ -72,7 +74,7 @@ const AnimatedProjectCard = ({
         justifyContent: "center",
         position: "relative",
         overflow: "hidden",
-        backgroundColor: "#EFEFEF", // Outer background
+        backgroundColor: darkMode ? "transparent" : "#EFEFEF",
         flexShrink: 0,
       }}
     >
@@ -106,8 +108,8 @@ const AnimatedProjectCard = ({
           <Box>
             <Typography
               sx={{
-                color: "#000000", // Solid black text
-                WebkitTextStroke: "2px #ffffff", // White outline guarantees visibility over the dark image
+                color: darkMode ? "#FFFFFF" : "#000000",
+                WebkitTextStroke: darkMode ? "1.5px rgba(0,0,0,0.65)" : "2px #ffffff",
                 fontSize: { xs: "40px", md: "70px", lg: "100px" },
                 fontWeight: 900,
                 fontFamily: monument.style.fontFamily,
@@ -126,10 +128,10 @@ const AnimatedProjectCard = ({
               display: "inline-block",
               padding: "10px 28px",
               borderRadius: "50px",
-              backgroundColor: "#000000",
-              color: "#ffffff",
+              backgroundColor: darkMode ? "#4BBCE6" : "#000000",
+              color: darkMode ? "#04080C" : "#ffffff",
               fontSize: "14px",
-              fontWeight: 600,
+              fontWeight: 700,
               textTransform: "uppercase",
               letterSpacing: "2px",
               fontFamily: kessel.style.fontFamily,
