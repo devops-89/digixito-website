@@ -1,19 +1,9 @@
 "use client";
 
-import StarCard from "@/components/widgets/star-card";
-import bgImage1 from "@/homepage/best-service1.png";
-import bgImage2 from "@/homepage/best-service2.png";
 import { COLORS } from "@/utils/enum";
-import { kessel, kessel_bold, monument } from "@/utils/fonts";
+import { kessel, monument } from "@/utils/fonts";
 import { ArrowOutward } from "@mui/icons-material";
-import {
-  Box,
-  Container,
-  Divider,
-  Grid,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Container, Grid, Stack, Typography } from "@mui/material";
 import {
   motion,
   useMotionValue,
@@ -24,60 +14,83 @@ import Link from "next/link";
 import React, { useRef } from "react";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+const BRAND_BLUE = "#379EE0";
+const BRAND_YELLOW = COLORS.PRIMARY;
 
-interface Tilt3DCardProps {
-  imageSrc: string;
-  badgeText: string;
-  accentColor: string;
-  borderColor: string;
-  hoverBorderColor: string;
-  enterDelay?: number;
-  initialRotateY?: number;
-  children: React.ReactNode;
+const CAPABILITIES = [
+  {
+    num: "01",
+    tag: "DIGITAL ECOSYSTEM",
+    title: "Connected Brand & Growth Systems",
+    description:
+      "Unified digital experiences engineered to turn attention into measurable conversion across web, product, and performance channels.",
+    href: "/ai-transformation",
+    accent: BRAND_BLUE,
+  },
+  {
+    num: "02",
+    tag: "END-TO-END CRAFT",
+    title: "Design Intelligence & Execution",
+    description:
+      "From strategic positioning to high-craft visual systems, we ship brand and product experiences built to stand out.",
+    href: "/design-intelligence",
+    accent: BRAND_YELLOW,
+  },
+  {
+    num: "03",
+    tag: "PRODUCT ENGINEERING",
+    title: "Scalable Web & AI Architecture",
+    description:
+      "Fast, resilient full-stack platforms and AI-powered workflows designed for speed, reliability, and long-term scale.",
+    href: "/product-engineering",
+    accent: BRAND_BLUE,
+  },
+  {
+    num: "04",
+    tag: "GROWTH & CONVERSION",
+    title: "Performance Marketing & SEO",
+    description:
+      "Data-backed acquisition, CRO experimentation, and organic growth engines that compound revenue month over month.",
+    href: "/ai-marketing-growth",
+    accent: BRAND_YELLOW,
+  },
+];
+
+interface TiltCapabilityCardProps {
+  item: (typeof CAPABILITIES)[number];
+  idx: number;
+  darkMode: boolean;
+  textPrimary: string;
+  textMuted: string;
+  hairline: string;
 }
 
-const Tilt3DCard = ({
-  imageSrc,
-  badgeText,
-  accentColor,
-  borderColor,
-  hoverBorderColor,
-  enterDelay = 0,
-  initialRotateY = -6,
-  children,
-}: Tilt3DCardProps) => {
+const TiltCapabilityCard = ({
+  item,
+  idx,
+  darkMode,
+  textPrimary,
+  textMuted,
+  hairline,
+}: TiltCapabilityCardProps) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
-
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [7, -7]), {
+  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [10, -10]), {
     stiffness: 220,
     damping: 22,
   });
-  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-8, 8]), {
+  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-10, 10]), {
     stiffness: 220,
     damping: 22,
-  });
-
-  // Opposite inner parallax shift for depth inside the card window
-  const imgX = useSpring(useTransform(rawX, [-0.5, 0.5], [10, -10]), {
-    stiffness: 180,
-    damping: 24,
-  });
-  const imgY = useSpring(useTransform(rawY, [-0.5, 0.5], [10, -10]), {
-    stiffness: 180,
-    damping: 24,
   });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rawX.set(px);
-    rawY.set(py);
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    rawX.set((e.clientX - rect.left) / rect.width - 0.5);
+    rawY.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
   const handleMouseLeave = () => {
@@ -87,401 +100,227 @@ const Tilt3DCard = ({
 
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y: 36,
-        rotateX: 12,
-        rotateY: initialRotateY,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        rotateY: 0,
-      }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
-        duration: 0.7,
-        delay: enterDelay,
+        duration: 0.55,
+        delay: idx * 0.08,
         ease: EASE_OUT_EXPO,
       }}
-      style={{
-        perspective: 1100,
-        width: "100%",
-        display: "flex",
-      }}
+      style={{ height: "100%", perspective: "1000px" }}
     >
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-          width: "100%",
-          display: "flex",
-        }}
+      <Link
+        href={item.href}
+        style={{ textDecoration: "none", display: "block", height: "100%" }}
       >
-        <Box
-          sx={{
-            width: "100%",
-            borderRadius: "20px",
-            overflow: "hidden",
-            border: `1px solid ${borderColor}`,
-            backgroundColor: "#080D13",
-            display: "flex",
-            flexDirection: "column",
+        <motion.div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={{
+            rotateX,
+            rotateY,
             transformStyle: "preserve-3d",
-            transition: "border-color 0.3s ease, box-shadow 0.3s ease",
-            boxShadow: "0 20px 44px -22px rgba(0, 0, 0, 0.85)",
-            "&:hover": {
-              borderColor: hoverBorderColor,
-              boxShadow: "0 28px 60px -20px rgba(0, 0, 0, 0.95)",
-              "& .edge-link-arrow": {
-                transform: "translate(2px, -2px)",
-              },
-            },
+            height: "100%",
           }}
         >
-          {/* Image Window with Inner 3D Parallax */}
           <Box
             sx={{
+              boxSizing: "border-box",
+              p: { xs: 3, sm: 4, md: 4.5 },
+              height: "100%",
               position: "relative",
-              height: { xs: 230, sm: 270, md: 310 },
-              overflow: "hidden",
-              transformStyle: "preserve-3d",
+              borderRadius: "16px",
+              border: hairline,
+              backgroundColor: darkMode ? "#080D13" : "#F8FAFC",
+              transition: "border-color 0.3s ease, background-color 0.3s ease",
+              "&:hover": {
+                borderColor: item.accent,
+                backgroundColor: darkMode ? "#0B121B" : "#F1F5F9",
+              },
+              "&:hover .matrix-bar": {
+                transform: "scaleX(1)",
+              },
+              "&:hover .matrix-arrow": {
+                transform: "translate(3px, -3px)",
+                color: item.accent,
+              },
             }}
           >
-            <motion.div
-              style={{
-                x: imgX,
-                y: imgY,
-                scale: 1.08,
+            {/* Animated Top Accent Line */}
+            <Box
+              className="matrix-bar"
+              sx={{
                 position: "absolute",
-                inset: 0,
-                backgroundImage: `url(${imageSrc})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
+                top: 0,
+                left: 24,
+                right: 24,
+                height: "2px",
+                backgroundColor: item.accent,
+                transform: "scaleX(0)",
+                transformOrigin: "left",
+                transition: "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
               }}
             />
-            <Box
-              sx={{
-                position: "relative",
-                zIndex: 2,
-                p: 2.25,
-                transform: "translateZ(34px)",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "inline-block",
-                  px: 1.4,
-                  py: 0.55,
-                  borderRadius: "999px",
-                  backgroundColor: "rgba(4, 8, 12, 0.78)",
-                  border: `1px solid ${accentColor}66`,
-                }}
+
+            <Box sx={{ transform: "translateZ(24px)" }}>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                sx={{ mb: 2.5 }}
               >
                 <Typography
                   sx={{
-                    fontSize: 10.5,
+                    fontFamily: "monospace",
+                    fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: "0.14em",
-                    color: accentColor,
-                    fontFamily: "monospace",
-                    lineHeight: 1.2,
+                    color: item.accent,
                   }}
                 >
-                  {badgeText}
+                  {item.num} · {item.tag}
                 </Typography>
-              </Box>
+                <ArrowOutward
+                  className="matrix-arrow"
+                  sx={{
+                    fontSize: 18,
+                    color: textMuted,
+                    transition: "transform 0.25s ease, color 0.25s ease",
+                  }}
+                />
+              </Stack>
+
+              <Typography
+                sx={{
+                  fontFamily: monument.style.fontFamily,
+                  fontSize: { xs: 18, md: 22 },
+                  fontWeight: 800,
+                  lineHeight: 1.2,
+                  color: textPrimary,
+                  mb: 1.5,
+                }}
+              >
+                {item.title}
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontFamily: kessel.style.fontFamily,
+                  fontSize: 14.5,
+                  lineHeight: 1.65,
+                  color: textMuted,
+                }}
+              >
+                {item.description}
+              </Typography>
             </Box>
           </Box>
-
-          {/* Elevated Foreground Content Panel */}
-          <Box
-            sx={{
-              p: { xs: 2.25, md: 3 },
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              borderTop: "1px solid rgba(55, 158, 224, 0.12)",
-              transform: "translateZ(20px)",
-            }}
-          >
-            {children}
-          </Box>
-        </Box>
-      </motion.div>
+        </motion.div>
+      </Link>
     </motion.div>
   );
 };
 
-const BestService = ({ darkMode = false }: { darkMode?: boolean }) => {
-  if (!darkMode) {
-    return (
-      <Box
-        sx={{
-          backgroundColor: COLORS.WHITE,
-          py: { lg: 10, xs: 5 },
-        }}
-      >
-        <Container>
-          <Grid container spacing={3}>
-            <Grid size={{ lg: 6, xs: 12, sm: 6 }}>
-              <Typography
-                component="h2"
-                variant="h2"
-                sx={{
-                  fontFamily: monument.style.fontFamily,
-                  fontSize: { lg: 28, xs: 22 },
-                  fontWeight: 400,
-                  lineHeight: { lg: "42px", xs: "30px" },
-                  color: COLORS.BLACK,
-                }}
-              >
-                Driving Conversions with our Creative Edge
-              </Typography>
-              <Divider
-                sx={{
-                  borderColor: COLORS.BLACK,
-                  width: "90%",
-                }}
-              />
-            </Grid>
-            <Grid size={{ lg: 6, xs: 12, sm: 6 }}>
-              <Typography
-                sx={{
-                  fontSize: 19,
-                  fontWeight: 500,
-                  lineHeight: "30px",
-                  fontFamily: kessel.style.fontFamily,
-                  textAlign: "justify",
-                  color: COLORS.BLACK,
-                }}
-              >
-                Our passionate &amp; strategic team builds stronger businesses
-                in a digital-first era. With our deep understanding of the
-                ever-evolving online landscape, we stay at the forefront of
-                industry trends and technologies.
-              </Typography>
-            </Grid>
-          </Grid>
-          <Grid container sx={{ mt: 5 }} spacing={5}>
-            <Grid size={{ lg: 7.5, xs: 12, sm: 12 }} data-aos="fade-up">
-              <StarCard
-                backgroundImage={bgImage1.src}
-                iconPosition="top"
-                height={{ xs: "40vh", lg: "60vh", sm: "20vh" }}
-              />
-            </Grid>
-            <Grid size={{ lg: 4.5, xs: 12, sm: 12 }} data-aos="fade-down">
-              <StarCard
-                heading="Genesis to"
-                boldHeading="Greatest Creation."
-                backgroundImage={bgImage2.src}
-                iconPosition="bottom"
-                height={{ xs: "40vh", lg: "60vh", sm: "20vh" }}
-              />
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-    );
-  }
+interface BestServiceProps {
+  darkMode?: boolean;
+}
+
+const BestService = ({ darkMode = false }: BestServiceProps) => {
+  const bg = darkMode ? "#04080C" : COLORS.WHITE;
+  const textPrimary = darkMode ? COLORS.WHITE : "#0B1219";
+  const textMuted = darkMode ? "#8D9AA6" : "#5A6672";
+  const hairline = darkMode
+    ? "1px solid rgba(55, 158, 224, 0.16)"
+    : "1px solid rgba(11, 18, 25, 0.1)";
 
   return (
     <Box
-      component="section"
       sx={{
-        backgroundColor: "transparent",
-        py: { xs: 7, md: 10 },
+        py: { xs: 8, md: 12 },
         position: "relative",
+        backgroundColor: bg,
+        color: textPrimary,
       }}
     >
       <Container maxWidth="lg">
-        {/* Editorial Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-        >
-          <Grid
-            container
-            spacing={{ xs: 3, md: 5 }}
-            alignItems="flex-end"
-            sx={{ mb: { xs: 4.5, md: 6 } }}
+        {/* Header */}
+        <Box sx={{ mb: { xs: 5, md: 7 }, maxWidth: 760 }}>
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
+            <Box
+              sx={{
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                backgroundColor: BRAND_BLUE,
+              }}
+            />
+            <Typography
+              sx={{
+                fontFamily: "monospace",
+                fontSize: 11.5,
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: BRAND_BLUE,
+              }}
+            >
+              Creative Edge & Strategy
+            </Typography>
+          </Stack>
+
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: monument.style.fontFamily,
+              fontSize: { xs: 28, sm: 38, md: 48 },
+              fontWeight: 800,
+              lineHeight: 1.08,
+              letterSpacing: "-0.02em",
+              color: textPrimary,
+              mb: 2,
+            }}
           >
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Stack
-                direction="row"
-                alignItems="center"
-                spacing={1.25}
-                sx={{ mb: 1.5 }}
-              >
-                <Box
-                  sx={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: "50%",
-                    backgroundColor: "#379EE0",
-                    boxShadow: "0 0 10px rgba(55, 158, 224, 0.8)",
-                  }}
-                />
-                <Typography
-                  sx={{
-                    fontSize: 11.5,
-                    fontWeight: 700,
-                    letterSpacing: "0.22em",
-                    textTransform: "uppercase",
-                    color: "#379EE0",
-                    fontFamily: "monospace",
-                  }}
-                >
-                  CREATIVE EDGE &amp; STRATEGY
-                </Typography>
-              </Stack>
+            Driving Conversions with our{" "}
+            <Box component="span" sx={{ color: BRAND_BLUE }}>
+              Creative Edge
+            </Box>
+          </Typography>
 
-              <Typography
-                component="h2"
-                sx={{
-                  fontFamily: monument.style.fontFamily,
-                  fontSize: { xs: 28, sm: 34, md: 40 },
-                  fontWeight: 400,
-                  lineHeight: 1.18,
-                  letterSpacing: "-0.02em",
-                  color: COLORS.WHITE,
-                }}
-              >
-                Driving Conversions with our{" "}
-                <Box component="span" sx={{ color: "#379EE0" }}>
-                  Creative Edge
-                </Box>
-              </Typography>
+          <Typography
+            sx={{
+              fontFamily: kessel.style.fontFamily,
+              fontSize: { xs: 14.5, md: 16 },
+              lineHeight: 1.65,
+              color: textMuted,
+            }}
+          >
+            Our passionate &amp; strategic team builds stronger businesses in a
+            digital-first era. With our deep understanding of the ever-evolving
+            online landscape, we stay at the forefront of industry trends and
+            technologies.
+          </Typography>
+        </Box>
+
+        {/* 3D Tilt Capability Cards (No Images, Zero boxShadow) */}
+        <Grid
+          container
+          rowSpacing={{ xs: 3, md: 4 }}
+          columnSpacing={{ xs: 3, md: 4 }}
+        >
+          {CAPABILITIES.map((item, idx) => (
+            <Grid key={item.num} size={{ xs: 12, md: 6 }}>
+              <TiltCapabilityCard
+                item={item}
+                idx={idx}
+                darkMode={darkMode}
+                textPrimary={textPrimary}
+                textMuted={textMuted}
+                hairline={hairline}
+              />
             </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box
-                sx={{
-                  borderLeft: "2px solid rgba(55, 158, 224, 0.45)",
-                  pl: { xs: 2, md: 3 },
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: { xs: 15, md: 16.5 },
-                    fontWeight: 400,
-                    lineHeight: 1.7,
-                    fontFamily: kessel.style.fontFamily,
-                    color: "#8D9AA6",
-                  }}
-                >
-                  Our passionate &amp; strategic team builds stronger businesses
-                  in a digital-first era. With our deep understanding of the
-                  ever-evolving online landscape, we stay at the forefront of
-                  industry trends and technologies.
-                </Typography>
-              </Box>
-            </Grid>
-          </Grid>
-        </motion.div>
-
-        {/* Asymmetric 3D Tilt Visual Cards */}
-        <Grid container spacing={{ xs: 2.5, md: 3.5 }} alignItems="stretch">
-          {/* Left Primary 3D Visual Card */}
-          <Grid size={{ xs: 12, md: 7 }} sx={{ display: "flex" }}>
-            <Tilt3DCard
-              imageSrc={bgImage1.src}
-              badgeText="01 · DIGITAL ECOSYSTEM"
-              accentColor="#379EE0"
-              borderColor="rgba(55, 158, 224, 0.18)"
-              hoverBorderColor="rgba(55, 158, 224, 0.6)"
-              enterDelay={0}
-              initialRotateY={-6}
-            >
-              <Box sx={{ my: "auto" }}>
-                <Typography
-                  sx={{
-                    fontSize: { xs: 18, md: 20 },
-                    fontWeight: 700,
-                    color: COLORS.WHITE,
-                    fontFamily: kessel_bold.style.fontFamily,
-                    lineHeight: 1.3,
-                    mb: 0.75,
-                  }}
-                >
-                  Strategy, intelligence &amp; execution unified.
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: 13.5,
-                    color: "#8D9AA6",
-                    fontFamily: kessel.style.fontFamily,
-                    lineHeight: 1.5,
-                  }}
-                >
-                  Engineered to turn creative precision into measurable pipeline
-                  and conversion lift.
-                </Typography>
-              </Box>
-            </Tilt3DCard>
-          </Grid>
-
-          {/* Right Accent 3D Visual Card */}
-          <Grid size={{ xs: 12, md: 5 }} sx={{ display: "flex" }}>
-            <Tilt3DCard
-              imageSrc={bgImage2.src}
-              badgeText="02 · END-TO-END CRAFT"
-              accentColor={COLORS.PRIMARY}
-              borderColor="rgba(255, 239, 70, 0.22)"
-              hoverBorderColor="rgba(255, 239, 70, 0.62)"
-              enterDelay={0.14}
-              initialRotateY={6}
-            >
-              <Typography
-                sx={{
-                  fontSize: { xs: 20, md: 23 },
-                  fontWeight: 400,
-                  fontFamily: monument.style.fontFamily,
-                  color: COLORS.WHITE,
-                  lineHeight: 1.25,
-                  mb: 1.5,
-                }}
-              >
-                Genesis to{" "}
-                <Box component="span" sx={{ color: COLORS.PRIMARY }}>
-                  Greatest Creation.
-                </Box>
-              </Typography>
-
-              <Link href="/about-us" style={{ textDecoration: "none" }}>
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={0.85}
-                  sx={{
-                    display: "inline-flex",
-                    color: "#379EE0",
-                    fontFamily: kessel_bold.style.fontFamily,
-                    fontSize: 13.5,
-                    fontWeight: 700,
-                  }}
-                >
-                  <Box component="span">Discover How We Build</Box>
-                  <ArrowOutward
-                    className="edge-link-arrow"
-                    sx={{
-                      fontSize: 16,
-                      transition: "transform 0.2s ease",
-                    }}
-                  />
-                </Stack>
-              </Link>
-            </Tilt3DCard>
-          </Grid>
+          ))}
         </Grid>
       </Container>
     </Box>

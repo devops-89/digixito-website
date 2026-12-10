@@ -40,7 +40,7 @@ interface Particle {
   angle: number;
 }
 
-const EMBLEM_SRC = "/images/logo/digixito-hero-emblem.png";
+const EMBLEM_SRC = "/images/hero-particle-icon.png";
 
 function clamp(v: number, min: number, max: number) {
   return Math.min(Math.max(v, min), max);
@@ -87,10 +87,10 @@ function generateEmblemParticles(
   const cy = h * 0.5;
   const maxRadius = Math.max(drawW, drawH) * 0.55;
 
-  const bgPalette = ["#379EE0", "#FFEF46", "#4BBCE6", "#98CD3E"];
-  const goldPalette = ["#FFEF46", "#F7C948", "#FFD966", "#EAB538"];
-  const bridgePalette = ["#98CD3E", "#379EE0", "#FFEF46"];
-  const coolPalette = ["#379EE0", "#4BBCE6", "#F3F6F8", "#FFEF46"];
+  const bgPalette = ["#0298da", "#0186d7", "#fc9b09", "#fdb30e", "#2296a0", "#5da485"];
+  const goldPalette = ["#fd6804", "#fc9b09", "#d95316", "#fdb30e", "#fdd645", "#d8b63d"];
+  const bridgePalette = ["#b2d1a0", "#c2af43", "#5da485", "#2296a0"];
+  const coolPalette = ["#0298da", "#0186d7", "#012a88", "#021c6c", "#1f508f", "#0162be"];
 
   const pickColorFromPixel = (r: number, g: number, b: number) => {
     const goldFactor = clamp((r - b) / 140, 0, 1);

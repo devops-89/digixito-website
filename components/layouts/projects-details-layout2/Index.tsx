@@ -1,16 +1,24 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   Box,
   Button,
   Container,
   Grid,
+  IconButton,
+  Modal,
   Stack,
   Typography,
 } from "@mui/material";
-import { ArrowDownward, ArrowOutward, CheckCircleOutline } from "@mui/icons-material";
-import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowDownward, ArrowOutward, CheckCircleOutline, Close } from "@mui/icons-material";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { useProjectDetailsStore } from "@/store/useProjectDetailsStore";
@@ -27,6 +35,26 @@ const BRAND_BLUE = "#379EE0";
 const BRAND_YELLOW = COLORS.PRIMARY;
 const HAIRLINE = "1px solid rgba(11, 18, 25, 0.12)";
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+
+const getYouTubeEmbedUrl = (url: string): string | null => {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("youtu.be")) {
+      const id = parsed.pathname.replace(/^\//, "");
+      return id ? `https://www.youtube.com/embed/${id}${parsed.search}` : null;
+    }
+    if (parsed.hostname.includes("youtube.com")) {
+      if (parsed.pathname.startsWith("/embed/")) {
+        return url;
+      }
+      const v = parsed.searchParams.get("v");
+      return v ? `https://www.youtube.com/embed/${v}` : null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+};
 
 const Eyebrow = ({ label }: { label: string }) => (
   <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
@@ -54,53 +82,218 @@ const Eyebrow = ({ label }: { label: string }) => (
   </Stack>
 );
 
-const ParallaxSlide = ({
-  src,
-  alt,
-  index,
+const HelixGallery = ({
+  images,
+  title,
 }: {
-  src: string | StaticImageData;
-  alt: string;
-  index: number;
+  images: (string | StaticImageData)[];
+  title: string;
 }) => {
-  const slideRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: slideRef,
-    offset: ["start end", "end start"],
+  const [selectedImage, setSelectedImage] = useState<
+    string | StaticImageData | null
+  >(null);
+  const total = Math.max(images.length, 1);
+  const stepAngle = 360 / total;
+  const radius = Math.max(260, Math.round((total * 290) / (2 * Math.PI)));
+
+  const rotateY = useMotionValue(0);
+  const isDraggingRef = useRef(false);
+  const hasDraggedRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const lastXRef = useRef(0);
+  const velocityRef = useRef(0);
+
+  useAnimationFrame((_, delta) => {
+    if (isDraggingRef.current) return;
+    const baseSpeed = 360 / Math.max(18, total * 4);
+    velocityRef.current *= Math.pow(0.93, delta / 16.67);
+    if (Math.abs(velocityRef.current) < 0.05) {
+      velocityRef.current = 0;
+    }
+    rotateY.set(
+      rotateY.get() + (baseSpeed + velocityRef.current) * (delta / 1000)
+    );
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    isDraggingRef.current = true;
+    hasDraggedRef.current = false;
+    dragStartXRef.current = e.clientX;
+    lastXRef.current = e.clientX;
+    velocityRef.current = 0;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    const dx = e.clientX - lastXRef.current;
+    lastXRef.current = e.clientX;
+    if (Math.abs(e.clientX - dragStartXRef.current) > 6) {
+      hasDraggedRef.current = true;
+    }
+    const deltaDeg = dx * 0.45;
+    rotateY.set(rotateY.get() + deltaDeg);
+    velocityRef.current = deltaDeg * 60;
+  };
+
+  const handlePointerUp = () => {
+    isDraggingRef.current = false;
+  };
 
   return (
     <Box
-      ref={slideRef}
       sx={{
-        position: "sticky",
-        top: 0,
-        height: { xs: "72vh", md: "95vh" },
+        position: "relative",
         width: "100%",
-        zIndex: index + 1,
-        overflow: "hidden",
+        py: { xs: 8, md: 12 },
         backgroundColor: LIGHT_BG,
-        borderTop: "1px solid rgba(55, 158, 224, 0.22)",
-        boxShadow: "0 -24px 60px rgba(0, 0, 0, 0.72)",
+        borderTop: HAIRLINE,
+        overflow: "hidden",
       }}
     >
-      <motion.div
-        style={{
-          y: bgY,
-          position: "absolute",
-          inset: "-12% 0",
-          pointerEvents: "none",
+      <Container maxWidth="lg" sx={{ mb: 4 }}>
+        <Eyebrow label="Project Showcase" />
+      </Container>
+
+      <Box
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        sx={{
+          width: "100%",
+          height: { xs: "460px", sm: "560px", md: "660px" },
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          perspective: "1600px",
+          cursor: "grab",
+          userSelect: "none",
+          touchAction: "pan-y",
+          "&:active": { cursor: "grabbing" },
         }}
       >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="100vw"
-          style={{ objectFit: "contain", objectPosition: "center" }}
-        />
-      </motion.div>
+        <Box
+          sx={{
+            width: "100%",
+            height: "100%",
+            transform: "rotateX(-14deg) rotateZ(-8deg)",
+            transformStyle: "preserve-3d",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Typography
+            sx={{
+              position: "absolute",
+              fontFamily: monument.style.fontFamily,
+              fontSize: { xs: 18, md: 24 },
+              fontWeight: 800,
+              textTransform: "uppercase",
+              letterSpacing: "0.04em",
+              color: TEXT_DARK,
+              textAlign: "center",
+              pointerEvents: "none",
+              zIndex: 0,
+            }}
+          >
+            {title}
+          </Typography>
+          <motion.div
+            style={{
+              rotateY,
+              position: "relative",
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transformStyle: "preserve-3d",
+            }}
+          >
+            {images.map((imgItem, idx) => {
+              const angle = idx * stepAngle;
+              const helixY = Math.round((idx - (total - 1) / 2) * 52);
+              return (
+                <Box
+                  key={idx}
+                  onClick={() => {
+                    if (!hasDraggedRef.current) {
+                      setSelectedImage(imgItem);
+                    }
+                  }}
+                  sx={{
+                    position: "absolute",
+                    width: { xs: "170px", sm: "210px", md: "240px" },
+                    height: { xs: "220px", sm: "270px", md: "320px" },
+                    transform: `rotateY(${angle}deg) translateZ(${radius}px) translateY(${helixY}px)`,
+                    backfaceVisibility: "visible",
+                    cursor: "pointer",
+                    "& img": {
+                      pointerEvents: "none",
+                    },
+                  }}
+                >
+                  <Image
+                    src={imgItem}
+                    alt={`${title} showcase ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 900px) 210px, 240px"
+                    style={{ objectFit: "contain", objectPosition: "center" }}
+                  />
+                </Box>
+              );
+            })}
+          </motion.div>
+        </Box>
+      </Box>
+
+      <Modal
+        open={Boolean(selectedImage)}
+        onClose={() => setSelectedImage(null)}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          p: { xs: 2, md: 4 },
+          backgroundColor: "rgba(4, 8, 12, 0.88)",
+        }}
+      >
+        <Box
+          onClick={() => setSelectedImage(null)}
+          sx={{
+            position: "relative",
+            width: "92vw",
+            height: "88vh",
+            outline: "none",
+          }}
+        >
+          <IconButton
+            aria-label="Close full image"
+            onClick={() => setSelectedImage(null)}
+            sx={{
+              position: "absolute",
+              top: 8,
+              right: 8,
+              zIndex: 10,
+              color: "#FFFFFF",
+              backgroundColor: "rgba(0, 0, 0, 0.55)",
+              "&:hover": { backgroundColor: "rgba(0, 0, 0, 0.8)" },
+            }}
+          >
+            <Close />
+          </IconButton>
+          {selectedImage && (
+            <Image
+              src={selectedImage}
+              alt={`${title} full preview`}
+              fill
+              sizes="92vw"
+              style={{ objectFit: "contain", objectPosition: "center" }}
+            />
+          )}
+        </Box>
+      </Modal>
     </Box>
   );
 };
@@ -117,6 +310,13 @@ const ProjectDetailsLayout2 = () => {
   const heroWidth = useTransform(scrollYProgress, [0.18, 0.55], ["84%", "100%"]);
   const heroHeight = useTransform(scrollYProgress, [0.18, 0.55], ["62vh", "100vh"]);
   const heroRadius = useTransform(scrollYProgress, [0.18, 0.55], ["22px", "0px"]);
+
+  const videoEmbedUrls = useMemo(() => {
+    const raw = projectDetails?.creative?.videoUrls ?? [];
+    return raw
+      .map((u: string) => getYouTubeEmbedUrl(u))
+      .filter((u: string | null): u is string => Boolean(u));
+  }, [projectDetails]);
 
   const galleryImages = useMemo(() => {
     if (!projectDetails) return [];
@@ -586,18 +786,50 @@ const ProjectDetailsLayout2 = () => {
         </Container>
       </Box>
 
-      {/* Full-Width Sticky Parallax Image Stack (Matching Homepage WorkParallaxCards) */}
-      {galleryImages.length > 0 && (
-        <Box sx={{ position: "relative", width: "100%" }}>
-          {galleryImages.map((imgItem, idx) => (
-            <ParallaxSlide
-              key={idx}
-              src={imgItem}
-              alt={`${title} showcase ${idx + 1}`}
-              index={idx}
-            />
-          ))}
+      {/* Campaign Videos */}
+      {videoEmbedUrls.length > 0 && (
+        <Box sx={{ py: { xs: 5, md: 8 }, borderTop: HAIRLINE }}>
+          <Container maxWidth="lg">
+            <Eyebrow label="Campaign Films" />
+            <Grid container spacing={{ xs: 3, md: 4 }}>
+              {videoEmbedUrls.map((embedUrl, idx) => (
+                <Grid key={embedUrl} size={{ xs: 12, md: videoEmbedUrls.length > 1 ? 6 : 12 }}>
+                  <Box
+                    sx={{
+                      position: "relative",
+                      width: "100%",
+                      aspectRatio: "16 / 9",
+                      borderRadius: "12px",
+                      overflow: "hidden",
+                      backgroundColor: SURFACE_LIGHT,
+                      border: HAIRLINE,
+                    }}
+                  >
+                    <iframe
+                      src={embedUrl}
+                      title={`${title} video ${idx + 1}`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        border: 0,
+                      }}
+                    />
+                  </Box>
+                </Grid>
+              ))}
+            </Grid>
+          </Container>
         </Box>
+      )}
+
+      {/* 3D Cylindrical / Helical Gallery (ashfall.studio/lab style) */}
+      {galleryImages.length > 0 && (
+        <HelixGallery images={galleryImages} title={title} />
       )}
 
       {/* 3. EXPLORE MORE PROJECTS */}
