@@ -167,7 +167,7 @@ const RobinProjectsShowcase = () => {
     const cardHeight = 2.68; // ~1.62:1 aspect ratio matching robin-noguier.com
     const cardAspect = cardWidth / cardHeight;
     const geometry = new THREE.PlaneGeometry(cardWidth, cardHeight, 32, 32);
-    const bgVec = new THREE.Color("#04080C");
+    const bgVec = new THREE.Color("#FFFFFF");
 
     const loader = new THREE.TextureLoader();
     const textures: (THREE.Texture | null)[] = [];
@@ -329,7 +329,7 @@ const RobinProjectsShowcase = () => {
         width: "100%",
         // Scroll runway on desktop so normal scrolling steps cleanly through all projects
         height: { xs: "auto", md: `${100 + Math.max(1, total - 1) * 44}vh` },
-        backgroundColor: "#04080C",
+        backgroundColor: "#000000",
         borderTop: "1px solid rgba(55, 158, 224, 0.18)",
         borderBottom: "1px solid rgba(55, 158, 224, 0.18)",
       }}
@@ -343,7 +343,7 @@ const RobinProjectsShowcase = () => {
           minHeight: { xs: "100vh", md: "100vh" },
           width: "100%",
           overflow: "hidden",
-          backgroundColor: "#04080C",
+          backgroundColor: "#000000",
           display: "flex",
           alignItems: "center",
           py: { xs: 7, md: 0 },
@@ -519,7 +519,7 @@ const RobinProjectsShowcase = () => {
                 fontWeight: 700,
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: accent,
+                color: "#ffffff",
                 fontFamily: "monospace",
               }}
             >
@@ -537,7 +537,7 @@ const RobinProjectsShowcase = () => {
                 borderRadius: "14px",
                 overflow: "hidden",
                 border: `1px solid ${accent}55`,
-                backgroundColor: "#080D13",
+                backgroundColor: "#F4F7FA",
               }}
             >
               {mobileHeroImg && (
@@ -580,7 +580,7 @@ const RobinProjectsShowcase = () => {
                 fontWeight: 700,
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: "rgba(255, 255, 255, 0.52)",
+                color: "rgba(255, 255, 255, 0.68)",
                 fontFamily: "monospace",
                 mb: 1.5,
               }}
@@ -599,7 +599,7 @@ const RobinProjectsShowcase = () => {
                   fontFamily: kessel.style.fontFamily,
                   fontSize: { xs: 15, md: 17 },
                   lineHeight: 1.65,
-                  color: "rgba(255, 255, 255, 0.84)",
+                  color: "rgba(255, 255, 255, 0.88)",
                   maxWidth: 480,
                   display: "-webkit-box",
                   WebkitLineClamp: 3,
@@ -720,7 +720,7 @@ const RobinProjectsShowcase = () => {
                 border: `4px solid ${accent}`,
                 borderRadius: "6px",
                 overflow: "hidden",
-                backgroundColor: "#080D13",
+                backgroundColor: "#F4F7FA",
                 transition: "border-color 0.3s ease, transform 0.25s ease",
                 "&:hover": {
                   transform: "translateY(-3px)",

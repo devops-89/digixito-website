@@ -19,7 +19,7 @@ import {
   East as EastIcon,
   KeyboardArrowRight as KeyboardArrowRightIcon,
 } from "@mui/icons-material";
-import logo from "@/logo/foote_logo.svg";
+import logo from "@/logo/Digixito_Logo.svg";
 import Image from "next/image";
 import { HEADER_TABS, HEADER_LINKS } from "@/assets/data/header-data";
 import { COLORS, HEADER_TABS_DATA } from "@/utils/enum";
@@ -191,12 +191,13 @@ const Header2 = () => {
               <Image
                 src={logo}
                 alt="digixito"
-                width={70}
-                height={26}
+                width={120}
+                height={44}
                 style={{
                   width: "100%",
                   height: "auto",
                   display: "block",
+                  filter: "brightness(0) invert(1)",
                 }}
                 priority
               />
@@ -512,12 +513,12 @@ const Header2 = () => {
             <Image
               src={logo}
               alt="digixito"
-              width={58}
-              height={22}
+              width={95}
+              height={34}
               style={{
                 width: "auto",
-                height: "22px",
-                filter: "brightness(1.1)",
+                height: "34px",
+                filter: "brightness(0) invert(1)",
               }}
             />
           </Link>

@@ -1,5 +1,4 @@
 "use client";
-import { COLORS } from "@/utils/enum";
 import { archivo, monument } from "@/utils/fonts";
 import {
   Box,
@@ -11,15 +10,8 @@ import {
 } from "@mui/material";
 import Image from "next/image";
 import React from "react";
-import logo_initial from "@/logo/foote_logo.svg";
-import {
-  EmailOutlined,
-  LinkedIn,
-  LocationOnOutlined,
-  X,
-  YouTube,
-} from "@mui/icons-material";
-import { LINK_LIST_DATA, TERMS_PAGE_LINKS } from "@/assets/data/generic-array";
+import logo_initial from "@/logo/Digixito_Logo.svg";
+import { ArrowOutward, LinkedIn, X, YouTube } from "@mui/icons-material";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -42,42 +34,37 @@ const Footer = () => {
     return null;
   }
 
-  const socialIcons = [
-    { Icon: X, url: "https://x.com/digixito", label: "X" },
-    { Icon: YouTube, url: "https://www.youtube.com/@digixito", label: "YouTube" },
-    {
-      Icon: LinkedIn,
-      url: "https://www.linkedin.com/company/digixito/",
-      label: "LinkedIn",
-    },
+  const navigationLinks = [
+    { label: "Home", url: "/" },
+    { label: "Our Projects", url: "/our-projects" },
+    { label: "About Us", url: "/about-us" },
+    { label: "Blogs", url: "/blogs" },
+    { label: "Contact Us", url: "/contact-us" },
   ];
 
-  const columns = [
-    LINK_LIST_DATA[0], // What we offer
+  const privacyLinks = [
+    { label: "Privacy Policy", url: "/privacy-policy" },
+    { label: "Terms & Conditions", url: "/terms" },
+  ];
+
+  const solutionLinks = [
+    { label: "AI Transformation", url: "/ai-transformation" },
+    { label: "Design Intelligence", url: "/design-intelligence" },
+    { label: "Product Engineering", url: "/product-engineering" },
+    { label: "AI Marketing", url: "/ai-marketing-growth" },
+  ];
+
+  const socialLinks = [
+    { label: "X (Twitter)", url: "https://x.com/digixito", Icon: X },
     {
-      heading: "Solutions",
-      data: [
-        { label: "Our Projects", url: "/our-projects" },
-        { label: "Automation", url: "/automation" },
-        { label: "Digital Marketing", url: "/digital-marketing" },
-        { label: "Branding", url: "/branding" },
-        { label: "Website Development", url: "/website-development" },
-      ],
+      label: "YouTube",
+      url: "https://www.youtube.com/@digixito",
+      Icon: YouTube,
     },
     {
-      heading: "Resources",
-      data: [
-        { label: "Case Studies", url: "/case-studies" },
-        { label: "Blogs", url: "/blogs" },
-      ],
-    },
-    {
-      heading: "Company",
-      data: [
-        { label: "About Us", url: "/about-us" },
-        { label: "Life At Digixito", url: "/careers/life-at-digixito" },
-        { label: "Contact Us", url: "/contact-us" },
-      ],
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/company/digixito/",
+      Icon: LinkedIn,
     },
   ];
 
@@ -85,227 +72,280 @@ const Footer = () => {
     <Box
       component="footer"
       sx={{
-        pt: { xs: 7, md: 9 },
-        pb: { xs: 4, md: 5 },
+        pt: { xs: 7, md: 10 },
+        pb: 0,
         position: "relative",
         zIndex: 3,
-        backgroundImage:
-          'linear-gradient(180deg, rgba(16, 20, 26, 0.72) 0%, rgba(10, 13, 18, 0.85) 55%, rgba(4, 6, 9, 0.96) 100%), url("/images/banners/home_banner.jpg")',
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        color: COLORS.WHITE,
-        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+        backgroundColor: "#FFFFFF",
+        color: "#111418",
+        borderTop: "1px solid rgba(17, 20, 24, 0.08)",
+        overflow: "hidden",
       }}
     >
-      <Container maxWidth="lg">
-        {/* Centered Top Logo */}
-        <Stack
-          direction="row"
-          alignItems="center"
-          justifyContent="center"
-          spacing={1.25}
-          sx={{ mb: { xs: 5, md: 7 } }}
-        >
-          <Image src={logo_initial} alt="Digixito" width={34} height={34} />
-          <Typography
-            sx={{
-              fontFamily: monument.style.fontFamily,
-              fontSize: { xs: 18, md: 20 },
-              fontWeight: 800,
-              letterSpacing: "0.04em",
-              color: COLORS.WHITE,
-            }}
-          >
-            DIGIXITO
-          </Typography>
-        </Stack>
+      {/* Subtle Architectural Grid Pattern */}
+      <Box
+        aria-hidden
+        sx={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage:
+            "linear-gradient(to right, rgba(17, 20, 24, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(17, 20, 24, 0.04) 1px, transparent 1px)",
+          backgroundSize: "120px 120px",
+          pointerEvents: "none",
+        }}
+      />
 
-        {/* 5-Column Grid */}
-        <Grid container spacing={{ xs: 4, md: 4 }} sx={{ mb: { xs: 6, md: 8 } }}>
-          {columns.map((col) => (
-            <Grid key={col.heading} size={{ xs: 6, sm: 4, md: 2.3 }}>
-              <Typography
-                sx={{
-                  fontFamily: archivo.style.fontFamily,
-                  fontSize: 15,
-                  fontWeight: 700,
-                  color: COLORS.WHITE,
-                  mb: 2.25,
-                }}
-              >
-                {col.heading}
-              </Typography>
-              <Stack spacing={1.25}>
-                {col.data.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.url || "#"}
-                    style={{ textDecoration: "none" }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: archivo.style.fontFamily,
-                        fontSize: 13.5,
-                        color: "rgba(255, 255, 255, 0.72)",
-                        transition: "color 0.2s ease",
-                        "&:hover": { color: BRAND_BLUE },
-                      }}
-                    >
-                      {item.label}
-                    </Typography>
-                  </Link>
-                ))}
-              </Stack>
-            </Grid>
-          ))}
+      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
+        {/* Top Row: Brand Icon + 4 Columns */}
+        <Grid container spacing={{ xs: 4, md: 4 }} sx={{ mb: { xs: 7, md: 10 } }}>
+          <Grid size={{ xs: 12, md: 2 }}>
+            <Link href="/" style={{ display: "inline-block" }}>
+              <Image
+                src={logo_initial}
+                alt="Digixito"
+                width={120}
+                height={48}
+                style={{ width: "auto", height: "48px" }}
+              />
+            </Link>
+          </Grid>
 
-          {/* Contact Us Column */}
-          <Grid size={{ xs: 12, sm: 6, md: 2.8 }}>
+          <Grid size={{ xs: 6, sm: 3, md: 2.5 }}>
             <Typography
               sx={{
-                fontFamily: archivo.style.fontFamily,
-                fontSize: 15,
-                fontWeight: 700,
-                color: COLORS.WHITE,
+                fontFamily: "monospace",
+                fontSize: 11.5,
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#6C757D",
                 mb: 2.25,
               }}
             >
-              Contact Us
+              Navigation
             </Typography>
-            <Stack spacing={2}>
-              <Stack direction="row" spacing={1.25} alignItems="flex-start">
-                <LocationOnOutlined
-                  sx={{ fontSize: 19, color: "rgba(255, 255, 255, 0.8)", mt: 0.2 }}
-                />
-                <Typography
-                  sx={{
-                    fontFamily: archivo.style.fontFamily,
-                    fontSize: 13.5,
-                    lineHeight: 1.5,
-                    color: "rgba(255, 255, 255, 0.72)",
-                  }}
+            <Stack spacing={1.5}>
+              {navigationLinks.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.url}
+                  style={{ textDecoration: "none" }}
                 >
-                  Digixito Media Pvt. Ltd.
-                  <br />
-                  New Delhi, India
-                </Typography>
-              </Stack>
-
-              <Stack direction="row" spacing={1.25} alignItems="center">
-                <EmailOutlined
-                  sx={{ fontSize: 18, color: "rgba(255, 255, 255, 0.8)" }}
-                />
-                <Link href="/contact-us" style={{ textDecoration: "none" }}>
                   <Typography
                     sx={{
                       fontFamily: archivo.style.fontFamily,
-                      fontSize: 13.5,
-                      color: "rgba(255, 255, 255, 0.72)",
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: "#111418",
                       "&:hover": { color: BRAND_BLUE },
                     }}
                   >
-                    hello@digixito.com
+                    {item.label}
                   </Typography>
                 </Link>
-              </Stack>
+              ))}
+            </Stack>
+          </Grid>
+
+          <Grid size={{ xs: 6, sm: 3, md: 2.5 }}>
+            <Typography
+              sx={{
+                fontFamily: "monospace",
+                fontSize: 11.5,
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#6C757D",
+                mb: 2.25,
+              }}
+            >
+              Privacy
+            </Typography>
+            <Stack spacing={1.5}>
+              {privacyLinks.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.url}
+                  style={{ textDecoration: "none" }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: archivo.style.fontFamily,
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: "#111418",
+                      "&:hover": { color: BRAND_BLUE },
+                    }}
+                  >
+                    {item.label}
+                  </Typography>
+                </Link>
+              ))}
+            </Stack>
+          </Grid>
+
+          <Grid size={{ xs: 6, sm: 3, md: 2.5 }}>
+            <Typography
+              sx={{
+                fontFamily: "monospace",
+                fontSize: 11.5,
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#6C757D",
+                mb: 2.25,
+              }}
+            >
+              Solutions
+            </Typography>
+            <Stack spacing={1.5}>
+              {solutionLinks.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.url}
+                  style={{ textDecoration: "none" }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: archivo.style.fontFamily,
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: "#111418",
+                      "&:hover": { color: BRAND_BLUE },
+                    }}
+                  >
+                    {item.label}
+                  </Typography>
+                </Link>
+              ))}
+            </Stack>
+          </Grid>
+
+          <Grid size={{ xs: 6, sm: 3, md: 2.5 }}>
+            <Typography
+              sx={{
+                fontFamily: "monospace",
+                fontSize: 11.5,
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#6C757D",
+                mb: 2.25,
+              }}
+            >
+              Social
+            </Typography>
+            <Stack spacing={1.5}>
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: "none" }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: archivo.style.fontFamily,
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: "#111418",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 0.5,
+                      "&:hover": { color: BRAND_BLUE },
+                    }}
+                  >
+                    {item.label}
+                    <ArrowOutward sx={{ fontSize: 14, color: "#6C757D" }} />
+                  </Typography>
+                </a>
+              ))}
             </Stack>
           </Grid>
         </Grid>
 
-        {/* Full-Width Light "Follow us" Bar */}
-        <Box
-          sx={{
-            backgroundColor: "rgba(232, 235, 239, 0.92)",
-            borderRadius: "10px",
-            py: { xs: 2.25, md: 2.75 },
-            px: 3,
-            mb: { xs: 4, md: 5 },
-            textAlign: "center",
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: archivo.style.fontFamily,
-              fontSize: 15,
-              fontWeight: 700,
-              color: "#111418",
-              mb: 1.25,
-            }}
-          >
-            Follow us
-          </Typography>
-          <Stack
-            direction="row"
-            spacing={{ xs: 2, sm: 3.5 }}
-            justifyContent="center"
-            alignItems="center"
-          >
-            {socialIcons.map(({ Icon, url, label }) => (
-              <IconButton
-                key={label}
-                component="a"
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                sx={{
-                  color: "#111418",
-                  p: 0.75,
-                  transition: "transform 0.2s ease, color 0.2s ease",
-                  "&:hover": {
-                    color: BRAND_BLUE,
-                    transform: "translateY(-2px)",
-                    backgroundColor: "transparent",
-                  },
-                }}
-              >
-                <Icon sx={{ fontSize: 22 }} />
-              </IconButton>
-            ))}
-          </Stack>
-        </Box>
-
-        {/* Bottom Copyright & Legal Links */}
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
+        {/* Middle Row: Accent Square + Bio + Right Vertical Social Icons */}
+        <Grid
+          container
+          alignItems="flex-end"
           justifyContent="space-between"
-          alignItems={{ xs: "flex-start", sm: "center" }}
-          spacing={2}
+          spacing={3}
+          sx={{ mb: { xs: 5, md: 7 } }}
         >
-          <Typography
-            sx={{
-              fontFamily: archivo.style.fontFamily,
-              fontSize: 12.5,
-              color: "rgba(255, 255, 255, 0.55)",
-            }}
-          >
-            © {new Date().getFullYear()} All Rights Reserved
-          </Typography>
+          <Grid size={{ xs: 12, sm: 2 }}>
+            <Box
+              sx={{
+                width: 36,
+                height: 36,
+                borderRadius: "4px",
+                background:
+                  "linear-gradient(135deg, #379EE0 0%, #5DA485 55%, #FFEF46 100%)",
+              }}
+            />
+          </Grid>
 
-          <Stack direction="row" spacing={3} alignItems="center" flexWrap="wrap">
-            {TERMS_PAGE_LINKS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.url}
-                style={{ textDecoration: "none" }}
-              >
-                <Typography
+          <Grid size={{ xs: 12, sm: 8, md: 6 }}>
+            <Typography
+              sx={{
+                fontFamily: archivo.style.fontFamily,
+                fontSize: { xs: 14, md: 15 },
+                lineHeight: 1.65,
+                color: "#4A5568",
+                maxWidth: 460,
+              }}
+            >
+              At Digixito, we combine creative intelligence with AI-driven
+              engineering to help ambitious brands launch, automate, and scale.
+            </Typography>
+          </Grid>
+
+          <Grid size={{ xs: 12, sm: 2 }} sx={{ display: "flex", justifyContent: { sm: "flex-end" } }}>
+            <Stack direction={{ xs: "row", sm: "column" }} spacing={1}>
+              {socialLinks.map(({ Icon, url, label }) => (
+                <IconButton
+                  key={label}
+                  component="a"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  size="small"
                   sx={{
-                    fontFamily: archivo.style.fontFamily,
-                    fontSize: 12.5,
-                    color: "rgba(255, 255, 255, 0.68)",
-                    transition: "color 0.2s ease",
-                    "&:hover": { color: COLORS.WHITE },
+                    color: "#6C757D",
+                    "&:hover": { color: BRAND_BLUE },
                   }}
                 >
-                  {item.label}
-                </Typography>
-              </Link>
-            ))}
-          </Stack>
-        </Stack>
+                  <Icon sx={{ fontSize: 18 }} />
+                </IconButton>
+              ))}
+            </Stack>
+          </Grid>
+        </Grid>
       </Container>
+
+      {/* Oversized Edge-to-Edge Gradient Wordmark */}
+      <Box sx={{ width: "100%", overflow: "hidden", lineHeight: 0.78 }}>
+        <Typography
+          aria-hidden
+          sx={{
+            fontFamily: monument.style.fontFamily,
+            fontSize: { xs: "17vw", md: "15.5vw" },
+            fontWeight: 900,
+            lineHeight: 0.78,
+            letterSpacing: "-0.04em",
+            textAlign: "center",
+            userSelect: "none",
+            background:
+              "linear-gradient(90deg, #379EE0 0%, #2296A0 35%, #5DA485 65%, #379EE0 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            transform: "translateY(10%)",
+          }}
+        >
+          DIGIXITO
+        </Typography>
+      </Box>
     </Box>
   );
 };
