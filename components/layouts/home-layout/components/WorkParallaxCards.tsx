@@ -23,6 +23,7 @@ const ParallaxCardSlide = ({ item, index, total }: ParallaxCardItemProps) => {
 
   // Opposite parallax speeds for full-bleed background image vs foreground content
   const bgY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.12, 1, 1.04]);
   const contentY = useTransform(scrollYProgress, [0, 0.5, 1], ["40px", "0px", "-28px"]);
 
   return (
@@ -36,8 +37,7 @@ const ParallaxCardSlide = ({ item, index, total }: ParallaxCardItemProps) => {
         zIndex: index + 1,
         overflow: "hidden",
         backgroundColor: "#04080C",
-        borderTop: "1px solid rgba(55, 158, 224, 0.22)",
-        boxShadow: "0 -24px 60px rgba(0, 0, 0, 0.72)",
+        borderTop: "1px solid rgba(255, 255, 255, 0.14)",
         display: "flex",
         alignItems: "center",
       }}
@@ -45,14 +45,14 @@ const ParallaxCardSlide = ({ item, index, total }: ParallaxCardItemProps) => {
       {/* Full-bleed Parallax Background Visual */}
       <Box
         component={motion.div}
-        style={{ y: bgY }}
+        style={{ y: bgY, scale: bgScale }}
         sx={{
           position: "absolute",
           inset: "-14%",
           backgroundImage: `url(${item.img})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          filter: "brightness(0.58) saturate(0.98)",
+          filter: "brightness(0.85) saturate(1.05)",
           pointerEvents: "none",
           zIndex: 0,
         }}
@@ -63,7 +63,7 @@ const ParallaxCardSlide = ({ item, index, total }: ParallaxCardItemProps) => {
         sx={{
           position: "absolute",
           inset: 0,
-          backgroundColor: "rgba(4, 8, 12, 0.68)",
+          backgroundColor: "rgba(4, 8, 12, 0.45)",
           pointerEvents: "none",
           zIndex: 1,
         }}
@@ -99,19 +99,6 @@ const ParallaxCardSlide = ({ item, index, total }: ParallaxCardItemProps) => {
             }}
           >
             {item.title}
-          </Typography>
-
-          {/* Exact Description from WORK_CARD_DATA */}
-          <Typography
-            sx={{
-              color: "rgba(255, 255, 255, 0.82)",
-              fontFamily: kessel.style.fontFamily,
-              fontSize: { xs: 15, sm: 17, md: 19 },
-              lineHeight: 1.75,
-              maxWidth: 600,
-            }}
-          >
-            {item.description}
           </Typography>
         </Box>
       </Container>

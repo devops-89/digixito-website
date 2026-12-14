@@ -3,6 +3,7 @@ import Footer from "@/components/widgets/footer";
 import Modal from "@/components/widgets/Modal";
 import Navbar from "@/components/widgets/navbar";
 import ScrollToTop from "@/components/widgets/ScrollToTop";
+import GroupCompaniesSticky from "@/components/widgets/GroupCompaniesSticky";
 
 import "animate.css";
 import "aos/dist/aos.css";
@@ -203,6 +204,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           {/* <SmokeyCursor /> */}
           {children}
           <ScrollToTop />
+          <GroupCompaniesSticky />
           <Footer />
         </AppRouterCacheProvider>
       </body>

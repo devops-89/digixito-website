@@ -92,28 +92,28 @@ export const SERVCIES_ARROW_CARD_DATA: ARROW_CARD_PROPS[] = [
 
 export const WORK_CARD_DATA: WORK_CARD_PROPS[] = [
   {
-    img: work1.src,
+    img: "/images/banners/home_banner.jpg",
     number: "01",
     title: "Market Intelligence",
     description:
       "We dissect markets like scientists and decode trends like prophets. Every strategy starts with research, user psychology, competitor blind spots, and algorithm patterns. We know your audience better than they know themselves.",
   },
   {
-    img: work2.src,
+    img: "/images/dedicated-specialists.jpg",
     number: "02",
     title: "Dedicated Specialists",
     description:
       "No distractions. No half measures. Brand strategists focus only on your brand. Growth engineers focus only on results.Clear ownership. Total accountability. Experts aligned. Outcomes accelerated.",
   },
   {
-    img: work3.src,
+    img: "/images/about-us/mission.jpg",
     number: "03",
     title: "Zero to hero Brands",
     description:
       "We don’t build brands for trends. We architect them for cycles. Deep-rooted enough to endure downturns, agile enough to scale in booms. While others chase short-term wins, we embed sustainable growth DNA into every brand decision",
   },
   {
-    img: work4.src,
+    img: "/images/about-us/about-us.jpg",
     number: "04",
     title: "A decade of powers",
     description:

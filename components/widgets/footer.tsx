@@ -103,9 +103,9 @@ const Footer = () => {
               <Image
                 src={logo_initial}
                 alt="Digixito"
-                width={120}
-                height={48}
-                style={{ width: "auto", height: "48px" }}
+                width={180}
+                height={72}
+                style={{ width: "auto", height: "72px" }}
               />
             </Link>
           </Grid>

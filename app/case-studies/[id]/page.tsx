@@ -1,449 +1,773 @@
 "use client";
-import React from "react";
+
+import React, { useState } from "react";
 import {
   Box,
-  Container,
-  Typography,
-  Grid,
-  Stack,
   Button,
-  Chip,
+  Container,
+  Grid,
+  IconButton,
+  Modal,
+  Stack,
+  Typography,
 } from "@mui/material";
-import { COLORS } from "@/utils/enum";
-import { archivo, kessel, monument } from "@/utils/fonts";
-import { CASE_STUDIES_DATA } from "@/public/locale/case-studies-data";
-import { ArrowBack, CheckCircleOutline } from "@mui/icons-material";
-import { useParams, useRouter } from "next/navigation";
+import {
+  ArrowBack,
+  ArrowOutward,
+  CheckCircleOutline,
+  Close,
+} from "@mui/icons-material";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { COLORS } from "@/utils/enum";
+import { archivo, monument } from "@/utils/fonts";
+import { CASE_STUDIES_DATA } from "@/public/locale/case-studies-data";
 
-import CallToAction from "@/components/layouts/case-study-details-layout/components/call-to-action";
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+const BRAND_BLUE = "#379EE0";
+const TEXT_DARK = "#0B1219";
+const TEXT_MUTED = "#5A6672";
+const SURFACE_LIGHT = "#F4F7FA";
+const HAIRLINE = "1px solid rgba(11, 18, 25, 0.1)";
+
+type NarrativeTab = "overview" | "challenge" | "solution";
 
 const CaseStudyDetail = () => {
   const params = useParams();
   const router = useRouter();
-  const caseStudy = CASE_STUDIES_DATA.find((c) => c.id === params?.id);
+  const [activeTab, setActiveTab] = useState<NarrativeTab>("overview");
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
+
+  const currentIdx = CASE_STUDIES_DATA.findIndex((c) => c.id === params?.id);
+  const caseStudy = currentIdx >= 0 ? CASE_STUDIES_DATA[currentIdx] : null;
+  const nextStudy =
+    CASE_STUDIES_DATA.length > 1
+      ? CASE_STUDIES_DATA[(currentIdx + 1) % CASE_STUDIES_DATA.length]
+      : null;
 
   if (!caseStudy) {
     return (
-      <Container sx={{ py: 20, textAlign: "center", minHeight: "100vh" }}>
-        <Typography
-          variant="h4"
-          sx={{
-            fontFamily: monument.style.fontFamily,
-            mb: 4,
-            color: COLORS.WHITE,
-          }}
-        >
-          Case Study Not Found
-        </Typography>
-        <Button
-          variant="contained"
-          onClick={() => router.push("/case-studies")}
-          sx={{
-            backgroundColor: COLORS.PRIMARY,
-            color: COLORS.BLACK,
-            fontFamily: monument.style.fontFamily,
-          }}
-        >
-          Back to Case Studies
-        </Button>
-      </Container>
-    );
-  }
-
-  const sections = [
-    { title: "Overview", content: caseStudy.fullDescription },
-    { title: "The Challenge", content: caseStudy.challenge },
-    { title: "Our Solution", content: caseStudy.solution },
-  ];
-
-  return (
-    <Box sx={{ backgroundColor: COLORS.WHITE, minHeight: "100vh", pb: 10 }}>
-      {/* Hero Section Without Image Background */}
       <Box
         sx={{
-          position: "relative",
-          width: "100%",
-          paddingTop: { xs: 15, md: 20 },
-          paddingBottom: { xs: 8, md: 10 },
-          background: `linear-gradient(to bottom, #F8FAFC 0%, ${COLORS.WHITE} 100%)`,
-          overflow: "hidden",
+          backgroundColor: COLORS.WHITE,
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          px: 2,
         }}
       >
-        <Box
-          sx={{
-            position: "absolute",
-            top: "-20%",
-            right: "-10%",
-            width: "50vw",
-            height: "50vw",
-            borderRadius: "50%",
-            background: `radial-gradient(circle, ${COLORS.PRIMARY}30 0%, transparent 70%)`,
-            filter: "blur(80px)",
-            zIndex: 0,
-            pointerEvents: "none",
-          }}
-        />
-
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
+        <Box>
+          <Typography
+            variant="h4"
+            sx={{
+              fontFamily: monument.style.fontFamily,
+              mb: 3,
+              color: TEXT_DARK,
+            }}
+          >
+            Case Study Not Found
+          </Typography>
           <Button
+            variant="outlined"
             startIcon={<ArrowBack />}
             onClick={() => router.push("/case-studies")}
             sx={{
-              mb: 4,
-              color: COLORS.BLACK,
+              borderColor: BRAND_BLUE,
+              color: BRAND_BLUE,
+              borderRadius: "999px",
+              px: 3,
+            }}
+          >
+            Back to Case Studies
+          </Button>
+        </Box>
+      </Box>
+    );
+  }
+
+  const narrativeContent: Record<
+    NarrativeTab,
+    { label: string; subtitle: string; text: string; bullets: string[] }
+  > = {
+    overview: {
+      label: "Overview",
+      subtitle: "Strategic Context & Scope",
+      text: `${caseStudy.fullDescription} Designed for ${caseStudy.clientName} over a ${caseStudy.projectDuration} engagement, the system unifies data ingestion, domain-specific intelligence, and an intuitive operator interface into a single production-ready platform.`,
+      bullets: [
+        `End-to-end delivery tailored for ${caseStudy.clientName}`,
+        `Built on ${caseStudy.toolsUsed.slice(0, 3).join(", ")}`,
+        `Architected for high reliability, security, and measurable ROI`,
+      ],
+    },
+    challenge: {
+      label: "The Challenge",
+      subtitle: "Operational Bottlenecks",
+      text: `${caseStudy.challenge} Legacy workflows required heavy manual intervention, creating delays, inconsistent outputs, and limited visibility across teams.`,
+      bullets: [
+        "Fragmented data sources slowing down decision cycles",
+        "High manual effort and error-prone review processes",
+        "Need for real-time accuracy without disrupting existing operations",
+      ],
+    },
+    solution: {
+      label: "Our Solution",
+      subtitle: "Architecture & Execution",
+      text: `${caseStudy.solution} Our engineering and design teams collaborated closely with stakeholders to ship iterative milestones, validate accuracy against real-world edge cases, and deploy with zero downtime.`,
+      bullets: [
+        `Modular pipeline powered by ${caseStudy.toolsUsed.slice(0, 2).join(" & ")}`,
+        "Human-in-the-loop verification with clear auditability",
+        "Scalable cloud deployment built for future expansion",
+      ],
+    },
+  };
+
+  return (
+    <Box
+      sx={{
+        backgroundColor: COLORS.WHITE,
+        color: TEXT_DARK,
+        minHeight: "100vh",
+        pb: { xs: 10, md: 14 },
+      }}
+    >
+      {/* Top Reading Progress Bar */}
+      <motion.div
+        style={{
+          scaleX,
+          transformOrigin: "0% 50%",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "3px",
+          backgroundColor: BRAND_BLUE,
+          zIndex: 1200,
+        }}
+      />
+
+      {/* Hero Section */}
+      <Box sx={{ pt: { xs: 14, md: 18 }, pb: { xs: 5, md: 7 } }}>
+        <Container maxWidth="lg">
+          <Button
+            startIcon={<ArrowBack sx={{ fontSize: 16 }} />}
+            onClick={() => router.push("/case-studies")}
+            sx={{
+              color: TEXT_MUTED,
               fontFamily: archivo.style.fontFamily,
+              fontSize: 13.5,
               fontWeight: 600,
               textTransform: "none",
-              "&:hover": { backgroundColor: "rgba(0,0,0,0.05)" },
+              mb: 3,
+              px: 0,
+              "&:hover": { color: BRAND_BLUE, backgroundColor: "transparent" },
             }}
           >
-            Back to Portfolio
+            Back to Case Studies
           </Button>
 
-          <Stack direction="row" flexWrap="wrap" gap={2} sx={{ mb: 3 }}>
-            <Chip
-              label={caseStudy.category}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+          >
+            <Typography
               sx={{
-                backgroundColor: COLORS.PRIMARY,
-                color: COLORS.BLACK,
-                fontFamily: archivo.style.fontFamily,
-                fontWeight: 600,
-                borderRadius: "8px",
+                fontFamily: "monospace",
+                fontSize: 12,
+                fontWeight: 700,
+                letterSpacing: "0.16em",
+                textTransform: "uppercase",
+                color: BRAND_BLUE,
+                mb: 1.5,
               }}
-            />
-            {caseStudy.projectDuration && (
-              <Chip
-                label={`Duration: ${caseStudy.projectDuration}`}
-                sx={{
-                  backgroundColor: "rgba(0,0,0,0.05)",
-                  color: COLORS.BLACK,
-                  fontFamily: archivo.style.fontFamily,
-                  fontWeight: 600,
-                  borderRadius: "8px",
-                  border: "1px solid rgba(0,0,0,0.1)",
-                  backdropFilter: "blur(4px)",
-                }}
+            >
+              ● {caseStudy.category}
+            </Typography>
+
+            <Typography
+              component="h1"
+              sx={{
+                fontFamily: monument.style.fontFamily,
+                fontSize: { xs: 30, sm: 44, md: 60 },
+                fontWeight: 800,
+                lineHeight: 1.06,
+                letterSpacing: "-0.02em",
+                color: TEXT_DARK,
+                mb: 4,
+                maxWidth: 960,
+              }}
+            >
+              {caseStudy.title}
+            </Typography>
+          </motion.div>
+
+          {/* Metadata Strip */}
+          <Grid
+            container
+            spacing={3}
+            sx={{
+              py: 3,
+              borderTop: HAIRLINE,
+              borderBottom: HAIRLINE,
+              mb: { xs: 4, md: 6 },
+            }}
+          >
+            {[
+              { label: "Client", value: caseStudy.clientName },
+              { label: "Duration", value: caseStudy.projectDuration },
+              { label: "Category", value: caseStudy.category },
+            ].map((meta) => (
+              <Grid key={meta.label} size={{ xs: 12, sm: 4 }}>
+                <Typography
+                  sx={{
+                    fontFamily: "monospace",
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    color: TEXT_MUTED,
+                    mb: 0.5,
+                  }}
+                >
+                  {meta.label}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: archivo.style.fontFamily,
+                    fontSize: 15,
+                    fontWeight: 600,
+                    color: TEXT_DARK,
+                  }}
+                >
+                  {meta.value}
+                </Typography>
+              </Grid>
+            ))}
+          </Grid>
+
+          {/* Cover Image */}
+          <motion.div
+            initial={{ opacity: 0, clipPath: "inset(8% 0% 0% 0%)" }}
+            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+            transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+          >
+            <Box
+              sx={{
+                position: "relative",
+                width: "100%",
+                height: { xs: 260, sm: 400, md: 520 },
+                borderRadius: "18px",
+                overflow: "hidden",
+                border: HAIRLINE,
+                backgroundColor: SURFACE_LIGHT,
+              }}
+            >
+              <Image
+                src={caseStudy.coverImage}
+                alt={caseStudy.title}
+                fill
+                priority
+                sizes="(max-width: 1200px) 100vw, 1200px"
+                style={{ objectFit: "cover" }}
               />
-            )}
-          </Stack>
-
-          <Typography
-            variant="h1"
-            sx={{
-              fontFamily: monument.style.fontFamily,
-              fontWeight: 800,
-              fontSize: { xs: 32, md: 56, lg: 72 },
-              color: COLORS.BLACK,
-              lineHeight: 1.1,
-              maxWidth: "900px",
-              mb: 3,
-              textTransform: "uppercase",
-            }}
-            data-aos="fade-up"
-          >
-            {caseStudy.title}
-          </Typography>
-
-          <Typography
-            sx={{
-              fontFamily: archivo.style.fontFamily,
-              color: "rgba(0,0,0,0.6)",
-              fontSize: { xs: 18, md: 22 },
-              fontWeight: 500,
-            }}
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            Client: {caseStudy.clientName}
-          </Typography>
+            </Box>
+          </motion.div>
         </Container>
       </Box>
 
-      <Container maxWidth="lg" sx={{ mt: { xs: 4, md: 8 } }}>
-        <Grid container spacing={8}>
+      {/* Interactive Tabbed Narrative */}
+      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
+        <Grid container spacing={{ xs: 4, md: 6 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <Typography
+              sx={{
+                fontFamily: "monospace",
+                fontSize: 11.5,
+                fontWeight: 700,
+                letterSpacing: "0.16em",
+                textTransform: "uppercase",
+                color: BRAND_BLUE,
+                mb: 2,
+              }}
+            >
+              Project Breakdown
+            </Typography>
+            <Stack spacing={1}>
+              {(["overview", "challenge", "solution"] as NarrativeTab[]).map(
+                (tab) => {
+                  const isActive = activeTab === tab;
+                  return (
+                    <Box
+                      key={tab}
+                      onClick={() => setActiveTab(tab)}
+                      sx={{
+                        px: 2.5,
+                        py: 1.5,
+                        borderRadius: "12px",
+                        cursor: "pointer",
+                        border: isActive
+                          ? `1px solid ${BRAND_BLUE}`
+                          : HAIRLINE,
+                        backgroundColor: isActive
+                          ? SURFACE_LIGHT
+                          : "transparent",
+                        transition: "all 0.2s ease",
+                        "&:hover": { borderColor: BRAND_BLUE },
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: monument.style.fontFamily,
+                          fontSize: 15,
+                          fontWeight: 700,
+                          color: isActive ? BRAND_BLUE : TEXT_DARK,
+                        }}
+                      >
+                        {narrativeContent[tab].label}
+                      </Typography>
+                    </Box>
+                  );
+                }
+              )}
+            </Stack>
+          </Grid>
+
           <Grid size={{ xs: 12, md: 8 }}>
-            <Stack spacing={8}>
-              {sections.map((section, idx) => (
-                <Box key={idx} data-aos="fade-up">
+            <Box
+              sx={{
+                p: { xs: 3, md: 4.5 },
+                borderRadius: "18px",
+                border: HAIRLINE,
+                backgroundColor: SURFACE_LIGHT,
+                minHeight: 220,
+              }}
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+                >
                   <Typography
-                    variant="h2"
+                    sx={{
+                      fontFamily: "monospace",
+                      fontSize: 11,
+                      fontWeight: 700,
+                      letterSpacing: "0.14em",
+                      textTransform: "uppercase",
+                      color: BRAND_BLUE,
+                      mb: 0.75,
+                    }}
+                  >
+                    {narrativeContent[activeTab].subtitle}
+                  </Typography>
+                  <Typography
                     sx={{
                       fontFamily: monument.style.fontFamily,
-                      color: COLORS.BLACK,
-                      mb: 6,
-                      fontSize: { xs: 28, md: 36 },
-                      position: "relative",
-                      display: "inline-block",
-                      "&::after": {
-                        content: '""',
-                        position: "absolute",
-                        bottom: -15,
-                        left: 0,
-                        width: "60%",
-                        height: "4px",
-                        backgroundColor: COLORS.PRIMARY,
-                        borderRadius: "2px",
+                      fontSize: { xs: 20, md: 24 },
+                      fontWeight: 800,
+                      color: TEXT_DARK,
+                      mb: 2,
+                    }}
+                  >
+                    {narrativeContent[activeTab].label}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: archivo.style.fontFamily,
+                      fontSize: 15.5,
+                      lineHeight: 1.75,
+                      color: TEXT_MUTED,
+                      mb: 3,
+                    }}
+                  >
+                    {narrativeContent[activeTab].text}
+                  </Typography>
+                  <Stack spacing={1.25} sx={{ pt: 2.5, borderTop: HAIRLINE }}>
+                    {narrativeContent[activeTab].bullets.map((bullet, bIdx) => (
+                      <Stack key={bIdx} direction="row" spacing={1.25} alignItems="center">
+                        <CheckCircleOutline sx={{ fontSize: 17, color: BRAND_BLUE }} />
+                        <Typography
+                          sx={{
+                            fontFamily: archivo.style.fontFamily,
+                            fontSize: 14,
+                            fontWeight: 500,
+                            color: TEXT_DARK,
+                          }}
+                        >
+                          {bullet}
+                        </Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </motion.div>
+              </AnimatePresence>
+            </Box>
+          </Grid>
+        </Grid>
+      </Container>
+
+      {/* Results & Impact */}
+      {caseStudy.results?.length > 0 && (
+        <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 }, borderTop: HAIRLINE }}>
+          <Typography
+            sx={{
+              fontFamily: "monospace",
+              fontSize: 11.5,
+              fontWeight: 700,
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              color: BRAND_BLUE,
+              mb: 1.5,
+            }}
+          >
+            ● Measurable Impact
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: monument.style.fontFamily,
+              fontSize: { xs: 24, md: 32 },
+              fontWeight: 800,
+              color: TEXT_DARK,
+              mb: 4,
+            }}
+          >
+            Key Results
+          </Typography>
+
+          <Grid container spacing={3}>
+            {caseStudy.results.map((res, idx) => (
+              <Grid key={idx} size={{ xs: 12, sm: 6, md: 4 }}>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: idx * 0.08,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                  style={{ height: "100%" }}
+                >
+                  <Box
+                    sx={{
+                      p: 3,
+                      height: "100%",
+                      borderRadius: "16px",
+                      border: HAIRLINE,
+                      backgroundColor: SURFACE_LIGHT,
+                      transition: "border-color 0.25s ease, transform 0.25s ease",
+                      "&:hover": {
+                        borderColor: BRAND_BLUE,
+                        transform: "translateY(-4px)",
                       },
                     }}
                   >
-                    {section.title}
-                  </Typography>
-
-                  <Box
-                    sx={{
-                      p: { xs: 3, md: 5 },
-                      backgroundColor: "#F8FAFC",
-                      borderLeft: `4px solid ${COLORS.PRIMARY}`,
-                      borderRadius: "0 24px 24px 0",
-                      mb: 6,
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        position: "absolute",
-                        top: 0,
-                        right: 0,
-                        width: "150px",
-                        height: "150px",
-                        background: `radial-gradient(circle, ${COLORS.PRIMARY}40 0%, transparent 70%)`,
-                        filter: "blur(40px)",
-                        pointerEvents: "none",
-                      }}
+                    <CheckCircleOutline
+                      sx={{ color: BRAND_BLUE, fontSize: 24, mb: 1.5 }}
                     />
                     <Typography
                       sx={{
-                        fontFamily: archivo.style.fontFamily,
-                        color: "rgba(0,0,0,0.8)",
-                        fontSize: { xs: 18, md: 22 },
-                        lineHeight: 1.9,
-                        letterSpacing: "0.5px",
-                        position: "relative",
-                        zIndex: 1,
+                        fontFamily: monument.style.fontFamily,
+                        fontSize: 20,
+                        fontWeight: 800,
+                        color: TEXT_DARK,
+                        mb: 1,
                       }}
                     >
-                      {section.content}
+                      {res.metric}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: archivo.style.fontFamily,
+                        fontSize: 14,
+                        lineHeight: 1.6,
+                        color: TEXT_MUTED,
+                      }}
+                    >
+                      {res.description}
                     </Typography>
                   </Box>
-                </Box>
-              ))}
+                </motion.div>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      )}
 
-              {caseStudy.gallery && caseStudy.gallery.length > 0 && (
-                <Box pt={4} data-aos="fade-up">
-                  <Typography
-                    variant="h2"
+      {/* Tools & Gallery */}
+      {(caseStudy.toolsUsed?.length > 0 || caseStudy.gallery?.length > 0) && (
+        <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 }, borderTop: HAIRLINE }}>
+          {caseStudy.toolsUsed?.length > 0 && (
+            <Box sx={{ mb: 5 }}>
+              <Typography
+                sx={{
+                  fontFamily: "monospace",
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: TEXT_MUTED,
+                  mb: 2,
+                }}
+              >
+                Technologies &amp; Stack
+              </Typography>
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                {caseStudy.toolsUsed.map((tool) => (
+                  <Box
+                    key={tool}
                     sx={{
-                      fontFamily: monument.style.fontFamily,
-                      color: COLORS.BLACK,
-                      mb: 6,
-                      fontSize: { xs: 28, md: 36 },
+                      px: 2,
+                      py: 0.75,
+                      borderRadius: "999px",
+                      border: HAIRLINE,
+                      backgroundColor: SURFACE_LIGHT,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: archivo.style.fontFamily,
+                        fontSize: 13,
+                        fontWeight: 600,
+                        color: TEXT_DARK,
+                      }}
+                    >
+                      {tool}
+                    </Typography>
+                  </Box>
+                ))}
+              </Stack>
+            </Box>
+          )}
+
+          {caseStudy.gallery?.length > 0 && (
+            <Grid container spacing={3}>
+              {caseStudy.gallery.map((imgSrc, idx) => (
+                <Grid key={idx} size={{ xs: 12, md: 6 }}>
+                  <Box
+                    onClick={() => setLightboxImg(imgSrc)}
+                    sx={{
                       position: "relative",
-                      display: "inline-block",
-                      "&::after": {
-                        content: '""',
-                        position: "absolute",
-                        bottom: -15,
-                        left: 0,
-                        width: "60%",
-                        height: "4px",
-                        backgroundColor: COLORS.PRIMARY,
-                        borderRadius: "2px",
-                      },
+                      height: { xs: 220, md: 300 },
+                      borderRadius: "14px",
+                      overflow: "hidden",
+                      border: HAIRLINE,
+                      cursor: "pointer",
+                      "&:hover img": { transform: "scale(1.04)" },
                     }}
                   >
-                    Project Gallery
-                  </Typography>
-                  <Grid container spacing={4}>
-                    {caseStudy.gallery.map((img, idx) => (
-                      <Grid size={{ xs: 12, sm: 6 }} key={idx}>
-                        <Box
-                          sx={{
-                            width: "100%",
-                            height: 300,
-                            position: "relative",
-                            borderRadius: "16px",
-                            overflow: "hidden",
-                            boxShadow: "0px 4px 20px rgba(0,0,0,0.05)",
-                            border: "1px solid rgba(0,0,0,0.05)",
-                          }}
-                        >
-                          <Image
-                            src={img}
-                            alt={`${caseStudy.title} image ${idx + 1}`}
-                            fill
-                            sizes="(max-width: 600px) 100vw, 50vw"
-                            style={{ objectFit: "cover" }}
-                          />
-                        </Box>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Box>
-              )}
-            </Stack>
-          </Grid>
+                    <Image
+                      src={imgSrc}
+                      alt={`${caseStudy.title} gallery ${idx + 1}`}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 50vw"
+                      style={{
+                        objectFit: "cover",
+                        transition: "transform 0.5s ease",
+                      }}
+                    />
+                  </Box>
+                </Grid>
+              ))}
+            </Grid>
+          )}
+        </Container>
+      )}
 
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Stack spacing={6}>
-              {/* Tools Used Section */}
-              {caseStudy.toolsUsed && caseStudy.toolsUsed.length > 0 && (
-                <Box
+      {/* Execution Process */}
+      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 }, borderTop: HAIRLINE }}>
+        <Typography
+          sx={{
+            fontFamily: "monospace",
+            fontSize: 11.5,
+            fontWeight: 700,
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            color: BRAND_BLUE,
+            mb: 1.5,
+          }}
+        >
+          ● Delivery Framework
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: monument.style.fontFamily,
+            fontSize: { xs: 24, md: 32 },
+            fontWeight: 800,
+            color: TEXT_DARK,
+            mb: 4,
+          }}
+        >
+          How We Delivered
+        </Typography>
+        <Grid container spacing={3}>
+          {[
+            {
+              step: "01",
+              title: "Discovery & Architecture",
+              desc: `Mapped ${caseStudy.clientName} workflows, identified high-leverage automation points, and designed the technical blueprint.`,
+            },
+            {
+              step: "02",
+              title: "Engineering & Integration",
+              desc: `Built and integrated core modules using ${caseStudy.toolsUsed.slice(0, 3).join(", ")} with continuous stakeholder feedback.`,
+            },
+            {
+              step: "03",
+              title: "Validation & Scale",
+              desc: `Benchmarked accuracy, hardened security, and rolled out into production within ${caseStudy.projectDuration}.`,
+            },
+          ].map((phase) => (
+            <Grid key={phase.step} size={{ xs: 12, md: 4 }}>
+              <Box
+                sx={{
+                  p: 3,
+                  height: "100%",
+                  borderRadius: "16px",
+                  border: HAIRLINE,
+                  backgroundColor: SURFACE_LIGHT,
+                }}
+              >
+                <Typography
                   sx={{
-                    p: { xs: 4, md: 5 },
-                    backgroundColor: "#F9FAFB",
-                    border: "1px solid #E5E7EB",
-                    borderRadius: "24px",
-                    boxShadow: "0px 4px 20px rgba(0,0,0,0.05)",
+                    fontFamily: "monospace",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: BRAND_BLUE,
+                    mb: 1,
                   }}
-                  data-aos="fade-up"
-                  data-aos-delay="200"
                 >
-                  <Typography
-                    variant="h4"
-                    sx={{
-                      fontFamily: monument.style.fontFamily,
-                      color: COLORS.BLACK,
-                      mb: 5,
-                      fontSize: { xs: 24, md: 28 },
-                    }}
-                  >
-                    Tools Used
-                  </Typography>
-
-                  <Stack spacing={2.5}>
-                    {caseStudy.toolsUsed.map((tool, idx) => (
-                      <Box
-                        key={idx}
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          backgroundColor: COLORS.WHITE,
-                          border: `1px solid #E5E7EB`,
-                          p: { xs: 2.5, md: 3 },
-                          borderRadius: "16px",
-                          transition:
-                            "all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-                          cursor: "default",
-                          "&:hover": {
-                            backgroundColor: "rgba(0,0,0,0.02)",
-                            borderColor: `${COLORS.PRIMARY}80`,
-                            transform: "translateY(-4px) scale(1.02)",
-                            boxShadow: `0 8px 24px ${COLORS.PRIMARY}20`,
-                          },
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontFamily: kessel.style.fontFamily,
-                            fontSize: { xs: 13, md: 15 },
-                            color: COLORS.BLACK,
-                            letterSpacing: "1px",
-                            textTransform: "uppercase",
-                          }}
-                        >
-                          {tool}
-                        </Typography>
-                        <Box
-                          sx={{
-                            width: 8,
-                            height: 8,
-                            borderRadius: "50%",
-                            backgroundColor: COLORS.PRIMARY,
-                            boxShadow: `0 0 10px ${COLORS.PRIMARY}`,
-                          }}
-                        />
-                      </Box>
-                    ))}
-                  </Stack>
-                </Box>
-              )}
-
-              {/* Key Results Section (Light Theme Adaptation) */}
-              {caseStudy.results && caseStudy.results.length > 0 && (
-                <Box
+                  PHASE {phase.step}
+                </Typography>
+                <Typography
                   sx={{
-                    position: { md: "sticky" },
-                    top: { md: "120px" },
-                    backgroundColor: "#F9FAFB",
-                    border: "1px solid #E5E7EB",
-                    boxShadow: "0px 4px 20px rgba(0,0,0,0.05)",
-                    p: { xs: 4, md: 5 },
-                    borderRadius: "24px",
+                    fontFamily: monument.style.fontFamily,
+                    fontSize: 18,
+                    fontWeight: 800,
+                    color: TEXT_DARK,
+                    mb: 1,
                   }}
-                  data-aos="fade-left"
                 >
-                  <Typography
-                    sx={{
-                      fontFamily: monument.style.fontFamily,
-                      fontWeight: 800,
-                      fontSize: 22,
-                      mb: 4,
-                      color: COLORS.BLACK,
-                      borderBottom: "2px solid",
-                      borderColor: COLORS.PRIMARY,
-                      pb: 2,
-                      display: "inline-block",
-                    }}
-                  >
-                    Key Results
-                  </Typography>
-
-                  <Stack spacing={4}>
-                    {caseStudy.results.map((result, i) => (
-                      <Box key={i}>
-                        <Stack
-                          direction="row"
-                          alignItems="flex-start"
-                          spacing={2}
-                        >
-                          <CheckCircleOutline
-                            sx={{
-                              color: COLORS.PRIMARY,
-                              fontSize: 28,
-                              mt: 0.5,
-                            }}
-                          />
-                          <Box>
-                            <Typography
-                              sx={{
-                                fontFamily: monument.style.fontFamily,
-                                fontWeight: 800,
-                                fontSize: 32,
-                                color: COLORS.BLACK,
-                                lineHeight: 1,
-                                mb: 1,
-                              }}
-                            >
-                              {result.metric}
-                            </Typography>
-                            <Typography
-                              sx={{
-                                fontFamily: archivo.style.fontFamily,
-                                color: "rgba(0,0,0,0.6)",
-                                fontSize: 16,
-                                lineHeight: 1.4,
-                              }}
-                            >
-                              {result.description}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                      </Box>
-                    ))}
-                  </Stack>
-                </Box>
-              )}
-            </Stack>
-          </Grid>
+                  {phase.title}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: archivo.style.fontFamily,
+                    fontSize: 14,
+                    lineHeight: 1.6,
+                    color: TEXT_MUTED,
+                  }}
+                >
+                  {phase.desc}
+                </Typography>
+              </Box>
+            </Grid>
+          ))}
         </Grid>
-
-        <Box mt={{ xs: 10, md: 15 }}>
-          <CallToAction onAction={() => router.push("/contact-us")} />
-        </Box>
       </Container>
+
+      {/* Next Case Study */}
+      {nextStudy && (
+        <Container maxWidth="lg" sx={{ pt: { xs: 5, md: 7 }, borderTop: HAIRLINE }}>
+          <Link
+            href={`/case-studies/${nextStudy.id}`}
+            style={{ textDecoration: "none", display: "block" }}
+          >
+            <Box
+              sx={{
+                p: { xs: 3, md: 4 },
+                borderRadius: "18px",
+                border: HAIRLINE,
+                backgroundColor: SURFACE_LIGHT,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 2,
+                transition: "border-color 0.25s ease",
+                "&:hover": { borderColor: BRAND_BLUE },
+              }}
+            >
+              <Box>
+                <Typography
+                  sx={{
+                    fontFamily: "monospace",
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    color: BRAND_BLUE,
+                    mb: 0.75,
+                  }}
+                >
+                  Next Case Study
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: monument.style.fontFamily,
+                    fontSize: { xs: 18, md: 24 },
+                    fontWeight: 800,
+                    color: TEXT_DARK,
+                  }}
+                >
+                  {nextStudy.title}
+                </Typography>
+              </Box>
+              <ArrowOutward sx={{ color: BRAND_BLUE, fontSize: 24 }} />
+            </Box>
+          </Link>
+        </Container>
+      )}
+
+      {/* Lightbox Modal */}
+      <Modal
+        open={Boolean(lightboxImg)}
+        onClose={() => setLightboxImg(null)}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          p: 3,
+          backgroundColor: "rgba(4, 8, 12, 0.88)",
+        }}
+      >
+        <Box
+          onClick={() => setLightboxImg(null)}
+          sx={{ position: "relative", width: "90vw", height: "85vh", outline: "none" }}
+        >
+          <IconButton
+            onClick={() => setLightboxImg(null)}
+            sx={{
+              position: "absolute",
+              top: 8,
+              right: 8,
+              zIndex: 10,
+              color: "#FFFFFF",
+              backgroundColor: "rgba(0,0,0,0.5)",
+            }}
+          >
+            <Close />
+          </IconButton>
+          {lightboxImg && (
+            <Image
+              src={lightboxImg}
+              alt="Case study preview"
+              fill
+              sizes="90vw"
+              style={{ objectFit: "contain" }}
+            />
+          )}
+        </Box>
+      </Modal>
     </Box>
   );
 };

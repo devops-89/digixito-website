@@ -181,21 +181,24 @@ const Header2 = () => {
             <Box
               sx={{
                 position: "relative",
-                width: { xs: 46, sm: 54, md: 62, lg: 70 },
+                width: { xs: 110, sm: 125, md: 140, lg: 155 },
                 ml: { xs: 0, lg: 1 },
                 display: "flex",
                 alignItems: "center",
+                justifyContent: "center",
                 boxSizing: "border-box",
               }}
             >
               <Image
                 src={logo}
                 alt="digixito"
-                width={120}
-                height={44}
+                width={250}
+                height={80}
                 style={{
                   width: "100%",
                   height: "auto",
+                  maxHeight: "56px",
+                  objectFit: "contain",
                   display: "block",
                   filter: "brightness(0) invert(1)",
                 }}
@@ -513,11 +516,11 @@ const Header2 = () => {
             <Image
               src={logo}
               alt="digixito"
-              width={95}
-              height={34}
+              width={130}
+              height={46}
               style={{
                 width: "auto",
-                height: "34px",
+                height: "46px",
                 filter: "brightness(0) invert(1)",
               }}
             />

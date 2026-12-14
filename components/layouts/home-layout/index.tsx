@@ -5,8 +5,7 @@ import SecureConnect from "@/components/widgets/secure-connect";
 import SubFooter from "@/components/widgets/subfooter";
 import { useHomepageData } from "@/store/useHomepageData";
 import { COLORS } from "@/utils/enum";
-import { Box, Stack, Typography, useMediaQuery } from "@mui/material";
-import { ArrowOutward } from "@mui/icons-material";
+import { Box, useMediaQuery } from "@mui/material";
 import Aos from "aos";
 import { useEffect } from "react";
 import BestService from "./best-services";
@@ -56,73 +55,6 @@ const HomeLayouts = () => {
         <SecureConnect darkMode={false} />
         {/* <SubFooter /> */}
       </Box>
-
-      {/* Sticky Right-Side Vertical Edge Tabs */}
-      <Stack
-        spacing={0}
-        sx={{
-          position: "fixed",
-          right: 0,
-          top: "50%",
-          transform: "translateY(-50%)",
-          zIndex: 1100,
-          borderRadius: "10px 0 0 10px",
-          overflow: "hidden",
-        }}
-      >
-        {[
-          {
-            label: "Ecomguru",
-            href: "https://thecomguru.com",
-            bg: "#379EE0",
-            color: "#FFFFFF",
-          },
-          {
-            label: "Employvirtual",
-            href: "https://www.employvirtual.com",
-            bg: COLORS.PRIMARY,
-            color: "#0B1219",
-          },
-        ].map((company) => (
-          <Box
-            key={company.label}
-            component="a"
-            href={company.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 1,
-              px: 1.15,
-              py: 2.25,
-              backgroundColor: company.bg,
-              color: company.color,
-              textDecoration: "none",
-              transition: "opacity 0.2s ease",
-              "&:hover": {
-                opacity: 0.9,
-              },
-            }}
-          >
-            <ArrowOutward sx={{ fontSize: 14 }} />
-            <Typography
-              sx={{
-                writingMode: "vertical-rl",
-                transform: "rotate(180deg)",
-                fontSize: 12,
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {company.label}
-            </Typography>
-          </Box>
-        ))}
-      </Stack>
     </Box>
   );
 };
