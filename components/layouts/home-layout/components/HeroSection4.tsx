@@ -42,7 +42,7 @@ const HeroSection4 = () => {
         >
           <Container maxWidth="lg">
             <Grid container alignItems="center" spacing={{ xs: 4, lg: 3 }}>
-              {/* LEFT COLUMN: Content Side */}
+              
               <Grid size={{ xs: 12, lg: 6 }}>
                 <Box sx={{ maxWidth: 580 }}>
                   {/* Eyebrow Label matching Futurist-IQ cyan-teal accent */}

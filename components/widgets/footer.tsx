@@ -73,7 +73,7 @@ const Footer = () => {
       component="footer"
       sx={{
         pt: { xs: 7, md: 10 },
-        pb: 0,
+        pb: { xs: 6, md: 8 },
         position: "relative",
         zIndex: 3,
         backgroundColor: "#FFFFFF",
@@ -323,29 +323,6 @@ const Footer = () => {
           </Grid>
         </Grid>
       </Container>
-
-      {/* Oversized Edge-to-Edge Gradient Wordmark */}
-      <Box sx={{ width: "100%", overflow: "hidden", lineHeight: 0.78 }}>
-        <Typography
-          aria-hidden
-          sx={{
-            fontFamily: monument.style.fontFamily,
-            fontSize: { xs: "17vw", md: "15.5vw" },
-            fontWeight: 900,
-            lineHeight: 0.78,
-            letterSpacing: "-0.04em",
-            textAlign: "center",
-            userSelect: "none",
-            background:
-              "linear-gradient(90deg, #379EE0 0%, #2296A0 35%, #5DA485 65%, #379EE0 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            transform: "translateY(10%)",
-          }}
-        >
-          DIGIXITO
-        </Typography>
-      </Box>
     </Box>
   );
 };

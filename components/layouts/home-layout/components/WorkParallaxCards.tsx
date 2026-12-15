@@ -1,64 +1,49 @@
 "use client";
 
-import React, { useRef } from "react";
-import { Box, Container, Typography } from "@mui/material";
-import { motion, useScroll, useTransform } from "motion/react";
 import { COLORS } from "@/utils/enum";
 import { kessel, monument } from "@/utils/fonts";
 import { WORK_CARD_PROPS } from "@/utils/types";
+import { Box, Container, Typography } from "@mui/material";
+import React from "react";
 
-interface ParallaxCardItemProps {
-  item: WORK_CARD_PROPS;
-  index: number;
-  total: number;
+interface WorkParallaxCardsProps {
+  data: WORK_CARD_PROPS[];
 }
 
-const ParallaxCardSlide = ({ item, index, total }: ParallaxCardItemProps) => {
-  const slideRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: slideRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Opposite parallax speeds for full-bleed background image vs foreground content
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.12, 1, 1.04]);
-  const contentY = useTransform(scrollYProgress, [0, 0.5, 1], ["40px", "0px", "-28px"]);
-
+const ParallaxCardSlide = ({
+  item,
+  index,
+}: {
+  item: WORK_CARD_PROPS;
+  index: number;
+}) => {
   return (
     <Box
-      ref={slideRef}
       sx={{
         position: "sticky",
         top: 0,
-        height: { xs: "88vh", md: "100vh" },
+        height: "100vh",
         width: "100%",
         zIndex: index + 1,
         overflow: "hidden",
         backgroundColor: "#04080C",
-        borderTop: "1px solid rgba(255, 255, 255, 0.14)",
         display: "flex",
         alignItems: "center",
       }}
     >
-      {/* Full-bleed Parallax Background Visual */}
       <Box
-        component={motion.div}
-        style={{ y: bgY, scale: bgScale }}
         sx={{
           position: "absolute",
-          inset: "-14%",
+          inset: 0,
           backgroundImage: `url(${item.img})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          filter: "brightness(0.85) saturate(1.05)",
+          filter: "brightness(0.78)",
           pointerEvents: "none",
           zIndex: 0,
         }}
       />
 
-      {/* Editorial Dark Scrim */}
       <Box
         sx={{
           position: "absolute",
@@ -69,63 +54,75 @@ const ParallaxCardSlide = ({ item, index, total }: ParallaxCardItemProps) => {
         }}
       />
 
-      {/* Single Card Stage Content */}
       <Container
         maxWidth="lg"
         sx={{
           position: "relative",
           zIndex: 2,
-          pt: { xs: 10, md: 12 },
-          pb: { xs: 4, md: 6 },
+          px: { xs: 2.5, sm: 4, md: 6 },
         }}
       >
-        <Box
-          component={motion.div}
-          style={{ y: contentY }}
-          sx={{ maxWidth: 680 }}
-        >
-          {/* Title */}
+        <Box sx={{ maxWidth: 960, mx: "auto", textAlign: "center" }}>
           <Typography
             component="h3"
             sx={{
               color: COLORS.WHITE,
               fontFamily: monument.style.fontFamily,
-              fontSize: { xs: 28, sm: 40, md: 52 },
+              fontSize: { xs: 36, sm: 54, md: 74, lg: 86 },
               fontWeight: 800,
-              lineHeight: 1.15,
+              lineHeight: 1.04,
               letterSpacing: "-0.02em",
-              textTransform: "capitalize",
-              mb: { xs: 2, md: 3 },
+              textTransform: "uppercase",
             }}
           >
             {item.title}
           </Typography>
         </Box>
       </Container>
+
+     
+      <Box
+        sx={{
+          position: "absolute",
+          left: { xs: 20, sm: 36, md: 56 },
+          bottom: { xs: 28, md: 44 },
+          maxWidth: 420,
+          zIndex: 2,
+        }}
+      >
+        <Typography
+          sx={{
+            color: COLORS.PRIMARY,
+            fontFamily: "monospace",
+            fontSize: 11.5,
+            fontWeight: 700,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            mb: 0.75,
+          }}
+        >
+          {item.number} · {item.title}
+        </Typography>
+        <Typography
+          sx={{
+            color: "rgba(255, 255, 255, 0.82)",
+            fontFamily: kessel.style.fontFamily,
+            fontSize: { xs: 13, md: 14.5 },
+            lineHeight: 1.55,
+          }}
+        >
+          {item.description}
+        </Typography>
+      </Box>
     </Box>
   );
 };
 
-interface WorkParallaxCardsProps {
-  cards: WORK_CARD_PROPS[];
-}
-
-const WorkParallaxCards = ({ cards }: WorkParallaxCardsProps) => {
+const WorkParallaxCards = ({ data = [] }: WorkParallaxCardsProps) => {
   return (
-    <Box
-      sx={{
-        position: "relative",
-        width: "100%",
-        mt: { xs: 4, md: 6 },
-      }}
-    >
-      {cards.map((item, i) => (
-        <ParallaxCardSlide
-          key={item.number || i}
-          item={item}
-          index={i}
-          total={cards.length}
-        />
+    <Box sx={{ position: "relative", width: "100%" }}>
+      {data.map((item, idx) => (
+        <ParallaxCardSlide key={item.number || idx} item={item} index={idx} />
       ))}
     </Box>
   );

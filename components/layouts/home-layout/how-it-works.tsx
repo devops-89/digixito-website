@@ -24,6 +24,7 @@ const HowitWorks = () => {
           top: -20,
           zIndex: 0,
           height: 50,
+          
         }}
       />
 
@@ -80,7 +81,7 @@ const HowitWorks = () => {
         </Container>
 
         {/* Full-Width Single-Card-at-a-Time Parallax Stacking Showcase */}
-        <WorkParallaxCards cards={WORK_CARD_DATA} />
+        <WorkParallaxCards data={WORK_CARD_DATA} />
 
         <Container maxWidth="lg">
           <Box sx={{ textAlign: "end", mt: 4 }}>

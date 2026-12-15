@@ -94,7 +94,7 @@ const HelixGallery = ({
   >(null);
   const total = Math.max(images.length, 1);
   const stepAngle = 360 / total;
-  const radius = Math.max(260, Math.round((total * 290) / (2 * Math.PI)));
+  const radius = Math.max(320, Math.round((total * 195) / (2 * Math.PI)));
 
   const rotateY = useMotionValue(0);
   const isDraggingRef = useRef(false);
@@ -143,110 +143,106 @@ const HelixGallery = ({
     <Box
       sx={{
         position: "relative",
+        zIndex: 2,
+        isolation: "isolate",
         width: "100%",
-        py: { xs: 8, md: 12 },
+        py: { xs: 7, md: 12 },
         backgroundColor: LIGHT_BG,
         borderTop: HAIRLINE,
-        overflow: "hidden",
       }}
     >
-      <Container maxWidth="lg" sx={{ mb: 4 }}>
+      <Container maxWidth="lg" sx={{ mb: { xs: 4, md: 6 } }}>
         <Eyebrow label="Project Showcase" />
       </Container>
 
+      {/* Pinned Oversized Background Typography (elite-designstudio.com style) */}
       <Box
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
         sx={{
-          width: "100%",
-          height: { xs: "460px", sm: "560px", md: "660px" },
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          perspective: "1600px",
-          cursor: "grab",
-          userSelect: "none",
-          touchAction: "pan-y",
-          "&:active": { cursor: "grabbing" },
+          position: "sticky",
+          top: "42vh",
+          zIndex: 0,
+          pointerEvents: "none",
+          textAlign: "center",
+          px: 2,
+          mb: { xs: -12, md: -20 },
         }}
       >
-        <Box
+        <Typography
           sx={{
-            width: "100%",
-            height: "100%",
-            transform: "rotateX(-14deg) rotateZ(-8deg)",
-            transformStyle: "preserve-3d",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            fontFamily: monument.style.fontFamily,
+            fontSize: { xs: "12vw", md: "9.5vw" },
+            fontWeight: 900,
+            lineHeight: 0.9,
+            letterSpacing: "-0.04em",
+            textTransform: "uppercase",
+            color: "rgba(11, 18, 25, 0.07)",
+            userSelect: "none",
           }}
         >
-          <Typography
-            sx={{
-              position: "absolute",
-              fontFamily: monument.style.fontFamily,
-              fontSize: { xs: 18, md: 24 },
-              fontWeight: 800,
-              textTransform: "uppercase",
-              letterSpacing: "0.04em",
-              color: TEXT_DARK,
-              textAlign: "center",
-              pointerEvents: "none",
-              zIndex: 0,
-            }}
-          >
-            {title}
-          </Typography>
-          <motion.div
-            style={{
-              rotateY,
-              position: "relative",
-              width: "100%",
-              height: "100%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transformStyle: "preserve-3d",
-            }}
-          >
-            {images.map((imgItem, idx) => {
-              const angle = idx * stepAngle;
-              const helixY = Math.round((idx - (total - 1) / 2) * 52);
-              return (
-                <Box
-                  key={idx}
-                  onClick={() => {
-                    if (!hasDraggedRef.current) {
-                      setSelectedImage(imgItem);
-                    }
-                  }}
-                  sx={{
-                    position: "absolute",
-                    width: { xs: "170px", sm: "210px", md: "240px" },
-                    height: { xs: "220px", sm: "270px", md: "320px" },
-                    transform: `rotateY(${angle}deg) translateZ(${radius}px) translateY(${helixY}px)`,
-                    backfaceVisibility: "visible",
-                    cursor: "pointer",
-                    "& img": {
-                      pointerEvents: "none",
-                    },
-                  }}
-                >
-                  <Image
-                    src={imgItem}
-                    alt={`${title} showcase ${idx + 1}`}
-                    fill
-                    sizes="(max-width: 900px) 210px, 240px"
-                    style={{ objectFit: "contain", objectPosition: "center" }}
-                  />
-                </Box>
-              );
-            })}
-          </motion.div>
-        </Box>
+          {title}
+        </Typography>
       </Box>
+
+      {/* Staggered Vertical Stream Over Pinned Typography */}
+      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2 }}>
+        <Stack spacing={{ xs: 6, md: 12 }}>
+          {images.map((imgItem, idx) => {
+            const align =
+              idx % 3 === 0
+                ? "flex-start"
+                : idx % 3 === 1
+                  ? "flex-end"
+                  : "center";
+            return (
+              <Box
+                key={idx}
+                sx={{
+                  display: "flex",
+                  justifyContent: { xs: "center", md: align },
+                }}
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+                >
+                  <Box
+                    onClick={() => setSelectedImage(imgItem)}
+                    sx={{
+                      position: "relative",
+                      width: {
+                        xs: "88vw",
+                        sm: "72vw",
+                        md: idx % 3 === 2 ? "54vw" : "42vw",
+                      },
+                      maxWidth: idx % 3 === 2 ? 760 : 580,
+                      height: { xs: 280, sm: 380, md: 460 },
+                      cursor: "pointer",
+                      overflow: "hidden",
+                      "& img": {
+                        transition:
+                          "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)",
+                      },
+                      "&:hover img": {
+                        transform: "scale(1.03)",
+                      },
+                    }}
+                  >
+                    <Image
+                      src={imgItem}
+                      alt={`${title} showcase ${idx + 1}`}
+                      fill
+                      sizes="(max-width: 900px) 88vw, 50vw"
+                      style={{ objectFit: "contain", objectPosition: "center" }}
+                    />
+                  </Box>
+                </motion.div>
+              </Box>
+            );
+          })}
+        </Stack>
+      </Container>
 
       <Modal
         open={Boolean(selectedImage)}
