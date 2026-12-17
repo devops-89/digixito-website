@@ -157,8 +157,7 @@ const Header2 = () => {
           sx={{
             width: "100%",
             boxSizing: "border-box",
-            backgroundColor:
-              pathname === "/" ? "rgba(0, 0, 0, 0.28)" : "rgba(0, 0, 0, 0.55)",
+            backgroundColor: "rgba(4, 8, 12, 0.92)",
             backdropFilter: "saturate(180%) blur(20px)",
             WebkitBackdropFilter: "saturate(180%) blur(20px)",
             border: "1px solid rgba(255, 255, 255, 0.12)",

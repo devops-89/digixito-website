@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import { ArrowForward } from "@mui/icons-material";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import * as THREE from "three";
@@ -237,7 +237,9 @@ const RobinProjectsShowcase = () => {
       const rounded = Math.max(0, Math.min(total - 1, Math.round(nextSmooth)));
       if (rounded !== activeIndexRef.current) {
         activeIndexRef.current = rounded;
-        setActiveIndex(rounded);
+        if (window.innerWidth >= 900) {
+          setActiveIndex(rounded);
+        }
       }
 
       const vw = Math.max(1, host.clientWidth);
@@ -527,42 +529,52 @@ const RobinProjectsShowcase = () => {
             </Typography>
           </Stack>
 
-          {/* Mobile Card Showcase (Horizontal Carousel Controls matching robin-noguier mobile fallback) */}
+          {/* Mobile Card Showcase (Slide + Scale Transition on Mobile) */}
           <Box sx={{ display: { xs: "block", md: "none" }, mb: 3, pointerEvents: "auto" }}>
-            <Box
-              sx={{
-                position: "relative",
-                width: "100%",
-                aspectRatio: "1.618 / 1",
-                borderRadius: "14px",
-                overflow: "hidden",
-                border: `1px solid ${accent}55`,
-                backgroundColor: "#F4F7FA",
-              }}
-            >
-              {mobileHeroImg && (
-                <Image
-                  src={mobileHeroImg}
-                  alt={activeProject.projectName}
-                  fill
-                  sizes="92vw"
-                  style={{ objectFit: "cover" }}
-                />
-              )}
-            </Box>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.slug || activeIndex}
+                initial={{ opacity: 0, x: 36, scale: 0.94 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -36, scale: 0.94 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Box
+                  sx={{
+                    position: "relative",
+                    width: "100%",
+                    aspectRatio: "1.618 / 1",
+                    borderRadius: "14px",
+                    overflow: "hidden",
+                    border: `1px solid ${accent}55`,
+                    backgroundColor: "#F4F7FA",
+                  }}
+                >
+                  {mobileHeroImg && (
+                    <Image
+                      src={mobileHeroImg}
+                      alt={activeProject.projectName}
+                      fill
+                      sizes="92vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  )}
+                </Box>
 
-            <Typography
-              component="h2"
-              sx={{
-                mt: 2.5,
-                fontFamily: monument.style.fontFamily,
-                fontSize: 34,
-                lineHeight: 1.05,
-                color: accent,
-              }}
-            >
-              {activeProject.projectName}
-            </Typography>
+                <Typography
+                  component="h2"
+                  sx={{
+                    mt: 2.5,
+                    fontFamily: monument.style.fontFamily,
+                    fontSize: 34,
+                    lineHeight: 1.05,
+                    color: accent,
+                  }}
+                >
+                  {activeProject.projectName}
+                </Typography>
+              </motion.div>
+            </AnimatePresence>
           </Box>
 
           {/* Left Showcase Info (Description + CTA) */}

@@ -15,18 +15,6 @@ import WorkParallaxCards from "./components/WorkParallaxCards";
 const HowitWorks = () => {
   return (
     <Box sx={{ position: "relative" }}>
-      <Image
-        src={borderTop}
-        alt=""
-        style={{
-          width: "100%",
-          position: "absolute",
-          top: -20,
-          zIndex: 0,
-          height: 50,
-          
-        }}
-      />
 
       <SectionCard title="How it works" variant={VARIANTS.DARK} />
 
@@ -90,17 +78,6 @@ const HowitWorks = () => {
         </Container>
       </Box>
 
-      <Image
-        src={borderDown}
-        alt=""
-        style={{
-          width: "100%",
-          position: "absolute",
-          bottom: -20,
-          zIndex: 0,
-          height: 50,
-        }}
-      />
     </Box>
   );
 };

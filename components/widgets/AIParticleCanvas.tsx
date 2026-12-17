@@ -40,7 +40,7 @@ interface Particle {
   angle: number;
 }
 
-const EMBLEM_SRC = "/images/hero-particle-icon.png";
+const EMBLEM_SRC = "/images/hero-galaxy-particle.jpg";
 
 function clamp(v: number, min: number, max: number) {
   return Math.min(Math.max(v, min), max);
@@ -80,7 +80,7 @@ function generateEmblemParticles(
   ctx.drawImage(img, drawX, drawY, drawW, drawH);
 
   const imgData = ctx.getImageData(0, 0, w, h).data;
-  const step = Math.max(2, Math.round(2.5 / densityScale));
+  const step = Math.max(2, Math.round(1.8 / densityScale));
   const result: Omit<Particle, "x" | "y" | "vx" | "vy">[] = [];
 
   const cx = w * 0.5;
@@ -106,21 +106,25 @@ function generateEmblemParticles(
   for (let y = 0; y < h; y += step) {
     for (let x = 0; x < w; x += step) {
       const idx = (y * w + x) * 4;
+      const r = imgData[idx];
+      const g = imgData[idx + 1];
+      const b = imgData[idx + 2];
       const a = imgData[idx + 3] / 255;
-      if (a <= 0.18) continue;
+      const luminance = (r + g + b) / 3;
+      if (a <= 0.18 || luminance < 28) continue;
 
-      if (Math.random() < Math.min(1, a * 0.94)) {
-        const jx = x + (Math.random() - 0.5) * step * 0.85;
-        const jy = y + (Math.random() - 0.5) * step * 0.85;
+      if (Math.random() < Math.min(1, (luminance / 255) * 2.2)) {
+        const jx = x + (Math.random() - 0.5) * step * 0.35;
+        const jy = y + (Math.random() - 0.5) * step * 0.35;
         const dx = jx - cx;
         const dy = jy - cy;
         const dist = Math.sqrt(dx * dx + dy * dy);
         const ang = Math.atan2(dy, dx);
 
-        const r = imgData[idx];
-        const g = imgData[idx + 1];
-        const b = imgData[idx + 2];
-        const heroColor = pickColorFromPixel(r, g, b);
+        const br = Math.min(255, Math.round(r * 1.25));
+        const bg = Math.min(255, Math.round(g * 1.25));
+        const bb = Math.min(255, Math.round(b * 1.25));
+        const heroColor = `rgb(${br}, ${bg}, ${bb})`;
         const bgColor = bgPalette[Math.floor(Math.random() * bgPalette.length)];
 
         const normalizedDist = clamp(dist / maxRadius, 0, 1);
@@ -389,14 +393,24 @@ export const AIParticleCanvas: React.FC<AIParticleCanvasProps> = ({
           0.95 *
           (1 - t);
 
+        const halfW = anchorRect.width * 0.5;
+        const halfH = anchorRect.height * 0.5;
+        const relX = p.localX - halfW;
+        const relY = p.localY - halfH;
+        const orbitAngle = time * 0.18;
+        const cosA = Math.cos(orbitAngle);
+        const sinA = Math.sin(orbitAngle);
+        const rotX = halfW + relX * cosA - relY * sinA;
+        const rotY = halfH + relX * sinA + relY * cosA;
+
         const homeX =
           anchorRect.left +
-          p.localX +
+          rotX +
           Math.cos(p.angle) * wave +
           Math.sin(time + p.phase) * p.driftAmp;
         const homeY =
           anchorRect.top +
-          p.localY +
+          rotY +
           Math.sin(p.angle) * wave +
           Math.cos(time * 0.92 + p.phase) * p.driftAmp;
 

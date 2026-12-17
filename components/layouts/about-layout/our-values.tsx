@@ -1,192 +1,213 @@
 "use client";
-import { Box, Button, Container, Grid, Stack, Typography } from "@mui/material";
-import Image from "next/image";
+
 import React from "react";
-import borderTop from "@/homepage/primary-rotatable-border.png";
-import borderDown from "@/homepage/primary-rotatable-border-down.png";
-import star from "@/icons/gold-star.svg";
-import { COLORS } from "@/utils/enum";
-import { kessel, monument } from "@/utils/fonts";
-import ImageHeading from "@/components/widgets/image-heading";
-import { Swiper, SwiperSlide } from "swiper/react";
-import ValueCard from "./components/value-card";
+import { Box, Container, Grid, Stack, Typography } from "@mui/material";
+import { motion } from "motion/react";
 import {
   COUNTER_CARD_DATA,
   VALUE_CARD_DATA,
 } from "@/assets/data/generic-array";
-import { Autoplay } from "swiper/modules";
-import NumberCard from "./components/number-card";
+import { COLORS } from "@/utils/enum";
+import { archivo, monument } from "@/utils/fonts";
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+const BRAND_BLUE = "#379EE0";
+const TEXT_DARK = "#0B1219";
+const TEXT_MUTED = "#5A6672";
+const SURFACE_LIGHT = "#F8FAFC";
+const HAIRLINE = "1px solid rgba(11, 18, 25, 0.1)";
+
 const Ourvalues = () => {
   return (
-    <div>
-      <Box sx={{ position: "relative", mt: 10 }}>
-        <Image
-          src={borderTop}
-          alt=""
-          style={{
-            width: "100%",
-            position: "absolute",
-            top: -20,
-            zIndex: 0,
-            height: 50,
-          }}
-        />
+    <Box
+      sx={{
+        py: { xs: 8, md: 12 },
+        backgroundColor: COLORS.WHITE,
+        color: TEXT_DARK,
+        borderBottom: HAIRLINE,
+      }}
+    >
+      <Container maxWidth="lg">
+        {/* Header */}
+        <Box sx={{ mb: { xs: 5, md: 7 }, maxWidth: 680 }}>
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
+            <Box
+              sx={{
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                backgroundColor: BRAND_BLUE,
+              }}
+            />
+            <Typography
+              sx={{
+                fontFamily: "monospace",
+                fontSize: 11.5,
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: BRAND_BLUE,
+              }}
+            >
+              Our Core Values
+            </Typography>
+          </Stack>
 
-        <Box
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: monument.style.fontFamily,
+              fontSize: { xs: 28, sm: 38, md: 46 },
+              fontWeight: 800,
+              lineHeight: 1.08,
+              letterSpacing: "-0.02em",
+              color: TEXT_DARK,
+            }}
+          >
+            Principles That{" "}
+            <Box component="span" sx={{ color: BRAND_BLUE }}>
+              Define Us
+            </Box>
+          </Typography>
+        </Box>
+
+        {/* Values Grid (Zero boxShadow) */}
+        <Grid
+          container
+          rowSpacing={4}
+          columnSpacing={3}
+          sx={{ mb: { xs: 6, md: 9 } }}
+        >
+          {VALUE_CARD_DATA.filter(
+            (v, i, arr) => arr.findIndex((x) => x.number === v.number) === i
+          ).map((val, idx) => (
+            <Grid key={`${val.number}-${idx}`} size={{ xs: 12, sm: 6, md: 4 }}>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{
+                  duration: 0.5,
+                  delay: (idx % 3) * 0.08,
+                  ease: EASE_OUT_EXPO,
+                }}
+                style={{ height: "100%" }}
+              >
+                <Box
+                  sx={{
+                    boxSizing: "border-box",
+                    position: "relative",
+                    p: { xs: 3, md: 3.5 },
+                    height: "100%",
+                    borderRadius: "16px",
+                    border: HAIRLINE,
+                    backgroundColor: SURFACE_LIGHT,
+                    overflow: "hidden",
+                    transition: "border-color 0.25s ease, transform 0.25s ease",
+                    "&:hover": {
+                      borderColor: BRAND_BLUE,
+                      transform: "translateY(-4px)",
+                    },
+                    "&:hover .val-bar": {
+                      transform: "scaleX(1)",
+                    },
+                  }}
+                >
+                  <Box
+                    className="val-bar"
+                    sx={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: "3px",
+                      backgroundColor: BRAND_BLUE,
+                      transform: "scaleX(0)",
+                      transformOrigin: "left",
+                      transition:
+                        "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
+                    }}
+                  />
+
+                  <Typography
+                    sx={{
+                      fontFamily: "monospace",
+                      fontSize: 12,
+                      fontWeight: 700,
+                      letterSpacing: "0.14em",
+                      color: BRAND_BLUE,
+                      mb: 2,
+                    }}
+                  >
+                    {val.number}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      fontFamily: monument.style.fontFamily,
+                      fontSize: { xs: 18, md: 20 },
+                      fontWeight: 800,
+                      color: TEXT_DARK,
+                      mb: 1.25,
+                    }}
+                  >
+                    {val.title}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      fontFamily: archivo.style.fontFamily,
+                      fontSize: 14,
+                      lineHeight: 1.65,
+                      color: TEXT_MUTED,
+                    }}
+                  >
+                    {val.description}
+                  </Typography>
+                </Box>
+              </motion.div>
+            </Grid>
+          ))}
+        </Grid>
+
+        {/* Counter Metrics Strip */}
+        <Grid
+          container
+          spacing={3}
           sx={{
-            backgroundColor: "#222222",
-            height: "100%",
-            width: "100%",
-            position: "relative",
-            zIndex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            py: 10,
+            pt: { xs: 4, md: 5 },
+            borderTop: HAIRLINE,
           }}
         >
-          <Container maxWidth="xl">
-            <Container maxWidth="lg">
-              <Grid container>
-                <Grid size={12}>
-                  <Stack
-                    direction={{ lg: "row", xs: "column" }}
-                    alignItems={"flex-start"}
-                    spacing={2}
-                  >
-                    <Typography
-                      sx={{
-                        color: COLORS.WHITE,
-                        fontSize: { lg: 48, xs: 30 },
-                        fontFamily: kessel.style.fontFamily,
-                      }}
-                    >
-                      The DNA of everything we build{" "}
-                    </Typography>
-                    <Image src={star} alt="" width={50} />
-                  </Stack>
-                  <Stack
-                    direction={{ lg: "row", xs: "column" }}
-                    alignItems={{ lg: "center", xs: "flex-start" }}
-                    justifyContent={"space-between"}
-                    spacing={{ xs: 2 }}
-                    sx={{ mt: 5, mb: 3 }}
-                  >
-                    <Stack direction={"row"} alignItems={"center"} spacing={2}>
-                      <Typography
-                        sx={{
-                          fontSize: { lg: 40, xs: 30 },
-                          fontFamily: monument.style.fontFamily,
-                          color: COLORS.WHITE,
-                        }}
-                      >
-                        our
-                      </Typography>
-                      <ImageHeading title="values" sx={{ px: 1 }} />
-                    </Stack>
-                    {/* <Button
-                      sx={{
-                        backgroundColor: COLORS.PRIMARY,
-                        color: COLORS.BLACK,
-                        fontSize: 19,
-                        fontFamily: monument.style.fontFamily,
-                        fontWeight: 400,
-                        lineHeight: "20.25px",
-                        padding: "18px 39px",
-                        display: { lg: "block", xs: "none" },
-                      }}
-                    >
-                      Join our team
-                    </Button> */}
-                  </Stack>
-                </Grid>
-              </Grid>
-            </Container>
-            <Box sx={{ mt: 4 }}>
-              <Swiper
-                breakpoints={{
-                  600: {
-                    slidesPerView: 1,
-                    spaceBetween: 20,
-                  },
-                  1300: {
-                    slidesPerView: 4,
-                    spaceBetween: 400,
-                  },
+          {COUNTER_CARD_DATA.map((item, idx) => (
+            <Grid key={idx} size={{ xs: 6, md: 3 }}>
+              <Typography
+                sx={{
+                  fontFamily: monument.style.fontFamily,
+                  fontSize: { xs: 28, md: 38 },
+                  fontWeight: 800,
+                  color: BRAND_BLUE,
+                  lineHeight: 1.1,
+                  mb: 0.75,
                 }}
-                modules={[Autoplay]}
-                autoplay={{
-                  delay: 2000,
-                }}
-                loop
-                centeredSlides
               >
-                {VALUE_CARD_DATA.map((val, i) => (
-                  <SwiperSlide key={i}>
-                    <ValueCard
-                      title={val.title}
-                      description={val.description}
-                      number={val.number}
-                    />
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-            </Box>
-            <Grid container sx={{ mt: 7 }}>
-              <Grid size={{ lg: 8, xs: 12 }} margin={"auto"}>
-                <Typography
-                  sx={{
-                    fontSize: { lg: 38, xs: 30 },
-                    fontFamily: kessel.style.fontFamily,
-                    color: "#FFC228",
-                    fontWeight: 500,
-                    lineHeight: "19px",
-                    textAlign: "center",
-                  }}
-                >
-                  Our numbers
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: { lg: 37, xs: 30 },
-                    fontFamily: monument.style.fontFamily,
-                    fontWeight: 400,
-                    lineHeight: "55px",
-                    textAlign: "center",
-                    color: COLORS.WHITE,
-                    mt: 3,
-                  }}
-                >
-                  We have impactful results
-                </Typography>
-                <Grid container sx={{ mt: 3 }}>
-                  {COUNTER_CARD_DATA.map((val, i) => (
-                    <Grid size={{ lg: 3, xs: 6 }} key={i}>
-                      <NumberCard
-                        number={val.number}
-                        suffix={val.suffix}
-                        title={val.title}
-                      />
-                    </Grid>
-                  ))}
-                </Grid>
-              </Grid>
+                {item.number}
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: archivo.style.fontFamily,
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  color: TEXT_MUTED,
+                }}
+              >
+                {item.title}
+              </Typography>
             </Grid>
-          </Container>
-        </Box>
-        <Image
-          src={borderDown}
-          alt=""
-          style={{
-            width: "100%",
-            position: "absolute",
-            bottom: -20,
-            zIndex: 0,
-            height: 50,
-          }}
-        />
-      </Box>
-    </div>
+          ))}
+        </Grid>
+      </Container>
+    </Box>
   );
 };
 
