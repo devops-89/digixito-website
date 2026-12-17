@@ -393,24 +393,14 @@ export const AIParticleCanvas: React.FC<AIParticleCanvasProps> = ({
           0.95 *
           (1 - t);
 
-        const halfW = anchorRect.width * 0.5;
-        const halfH = anchorRect.height * 0.5;
-        const relX = p.localX - halfW;
-        const relY = p.localY - halfH;
-        const orbitAngle = time * 0.18;
-        const cosA = Math.cos(orbitAngle);
-        const sinA = Math.sin(orbitAngle);
-        const rotX = halfW + relX * cosA - relY * sinA;
-        const rotY = halfH + relX * sinA + relY * cosA;
-
         const homeX =
           anchorRect.left +
-          rotX +
+          p.localX +
           Math.cos(p.angle) * wave +
           Math.sin(time + p.phase) * p.driftAmp;
         const homeY =
           anchorRect.top +
-          rotY +
+          p.localY +
           Math.sin(p.angle) * wave +
           Math.cos(time * 0.92 + p.phase) * p.driftAmp;
 
