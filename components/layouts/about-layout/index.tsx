@@ -8,22 +8,30 @@ import ServiceSection from "../home-layout/service-section";
 import FaqSection from "@/components/widgets/faq-section";
 import SecureConnect from "@/components/widgets/secure-connect";
 import { COLORS } from "@/utils/enum";
+import BrandStorySection from "./BrandStorySection";
+import CreativelyStrategicSection from "./CreativelyStrategicSection";
+import TeamCommitmentSection from "./TeamCommitmentSection";
+import CompetitiveAdvantageSection from "./CompetitiveAdvantageSection";
 
 const AboutLayout = () => {
   return (
     <Box
       sx={{
-        backgroundColor: "#04080C",
-        color: COLORS.WHITE,
+        backgroundColor: COLORS.WHITE,
+        color: "#0B1219",
         minHeight: "100vh",
       }}
     >
       <AboutHeroSection />
-      <Ourvalues />
-      <OurMission />
-      <ServiceSection darkMode />
-      <FaqSection darkMode />
-      <SecureConnect darkMode />
+      {/* <Ourvalues /> */}
+      <BrandStorySection />
+      <CreativelyStrategicSection />
+      <TeamCommitmentSection />
+      {/* <OurMission /> */}
+      <ServiceSection />
+      <FaqSection />
+      {/* <SecureConnect darkMode /> */}
+      <CompetitiveAdvantageSection />
     </Box>
   );
 };

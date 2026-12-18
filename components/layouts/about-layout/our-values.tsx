@@ -12,10 +12,10 @@ import { archivo, monument } from "@/utils/fonts";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 const BRAND_BLUE = "#379EE0";
-const TEXT_DARK = COLORS.WHITE;
-const TEXT_MUTED = "#8D9AA6";
-const SURFACE_LIGHT = "#080D13";
-const HAIRLINE = "1px solid rgba(55, 158, 224, 0.16)";
+const TEXT_DARK = "#0B1219";
+const TEXT_MUTED = "#5A6672";
+const SURFACE_LIGHT = "#F8FAFC";
+const HAIRLINE = "1px solid rgba(11, 18, 25, 0.1)";
 
 const Ourvalues = () => {
   return (
