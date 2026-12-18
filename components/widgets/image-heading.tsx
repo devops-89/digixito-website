@@ -8,15 +8,9 @@ const ImageHeading = ({ title, sx }: { title: string; sx?: SxProps }) => {
     <Box sx={{ display: "inline-block" }}>
       <Box
         sx={{
-          backgroundImage: `url(${headingBanner.src})`,
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-          backgroundRepeat: "no-repeat",
-          px: { xs: 2.5, md: 4 },
-          py: { xs: 0.5, md: 1 },
+          px: { xs: 1, md: 1.5 },
+          py: { xs: 0.25, md: 0.5 },
           ...sx,
-          transform: "skew(-10deg)",
-          borderRadius: 2,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -27,11 +21,10 @@ const ImageHeading = ({ title, sx }: { title: string; sx?: SxProps }) => {
           sx={{
             fontSize: { lg: 32, md: 28, xs: 18 },
             fontFamily: monument.style.fontFamily,
-            fontWeight: 400,
+            fontWeight: 700,
             textAlign: "center",
             whiteSpace: "nowrap",
-            color: COLORS.BLACK,
-            transform: "skew(10deg)",
+            color: "#379EE0",
           }}
         >
           {title}

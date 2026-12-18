@@ -240,7 +240,7 @@ const BestService = ({ darkMode = false }: BestServiceProps) => {
       sx={{
         py: { xs: 8, md: 12 },
         position: "relative",
-        backgroundColor: bg,
+        backgroundColor: "transparent",
         color: textPrimary,
       }}
     >

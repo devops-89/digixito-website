@@ -118,7 +118,10 @@ const Header2 = () => {
     setExpandedCategory((prev) => (prev === heading ? null : heading));
   };
 
-  const isFloatingHeader = pathname === "/" || pathname?.startsWith("/our-projects/");
+  const isFloatingHeader =
+    pathname === "/" ||
+    pathname?.startsWith("/our-projects/") ||
+    pathname === "/about-us";
 
   return (
     <Box

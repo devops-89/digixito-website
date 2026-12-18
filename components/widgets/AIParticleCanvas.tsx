@@ -133,7 +133,7 @@ function generateEmblemParticles(
           0,
           0.45
         );
-        const keepInBackground = Math.random() < 0.38;
+        const keepInBackground = Math.random() < 0.85;
 
         result.push({
           localX: jx,
@@ -442,7 +442,8 @@ export const AIParticleCanvas: React.FC<AIParticleCanvasProps> = ({
         p.x += p.vx;
         p.y += p.vy;
 
-        const twinkle = 0.88 + 0.12 * Math.sin(time * 2.1 + p.phase);
+        const twinkle =
+          0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 3.4 + p.phase * 2.7));
         const alpha = (p.heroAlpha + (p.bgAlpha - p.heroAlpha) * t) * twinkle;
         if (alpha <= 0.015) continue;
 
