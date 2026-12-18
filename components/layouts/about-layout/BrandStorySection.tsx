@@ -55,7 +55,7 @@ const BrandStorySection = () => {
           <Typography
             component="h2"
             sx={{
-              fontFamily: monument.style.fontFamily,
+              fontFamily: archivo.style.fontFamily,
               fontSize: { xs: 28, sm: 38, md: 48 },
               fontWeight: 800,
               lineHeight: 1.08,

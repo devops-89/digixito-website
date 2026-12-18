@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Typography } from "@mui/material";
 import { motion } from "motion/react";
 import { COLORS } from "@/utils/enum";
-import { monument } from "@/utils/fonts";
+import { archivo } from "@/utils/fonts";
 
 const BRAND_BLUE = "#379EE0";
 const GOLD = COLORS.PRIMARY;
@@ -32,7 +32,7 @@ const CreativelyStrategicSection = () => {
           <Typography
             key={i}
             sx={{
-              fontFamily: monument.style.fontFamily,
+              fontFamily: archivo.style.fontFamily,
               fontSize: { xs: 30, sm: 46, md: 62 },
               fontWeight: 900,
               letterSpacing: "-0.02em",

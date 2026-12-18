@@ -56,7 +56,7 @@ const Ourvalues = () => {
           <Typography
             component="h2"
             sx={{
-              fontFamily: monument.style.fontFamily,
+              fontFamily: archivo.style.fontFamily,
               fontSize: { xs: 28, sm: 38, md: 46 },
               fontWeight: 800,
               lineHeight: 1.08,
@@ -144,7 +144,7 @@ const Ourvalues = () => {
 
                   <Typography
                     sx={{
-                      fontFamily: monument.style.fontFamily,
+                      fontFamily: archivo.style.fontFamily,
                       fontSize: { xs: 18, md: 20 },
                       fontWeight: 800,
                       color: TEXT_DARK,
@@ -183,7 +183,7 @@ const Ourvalues = () => {
             <Grid key={idx} size={{ xs: 6, md: 3 }}>
               <Typography
                 sx={{
-                  fontFamily: monument.style.fontFamily,
+                  fontFamily: archivo.style.fontFamily,
                   fontSize: { xs: 28, md: 38 },
                   fontWeight: 800,
                   color: BRAND_BLUE,

@@ -33,9 +33,9 @@ const HowitWorks = () => {
 
           <Stack
             direction={{ lg: "row", xs: "column", sm: "row" }}
-            alignItems={{ lg: "center", xs: "flex-start" }}
+            alignItems="center"
             spacing={2}
-            justifyContent={{ lg: "center", xs: "flex-start" }}
+            justifyContent="center"
           >
             <Typography
               component="h2"
@@ -60,7 +60,11 @@ const HowitWorks = () => {
               fontFamily: kessel.style.fontFamily,
               lineHeight: "24px",
               letterSpacing: "-0.114px",
+              textAlign: "center",
+              maxWidth: "720px",
+              mx: "auto",
               mt: 3,
+              mb: { xs: 5, md: 8 },
             }}
           >
             We make sure your audience finds you everywhere from Google search

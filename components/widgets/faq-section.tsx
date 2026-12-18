@@ -2,7 +2,7 @@
 
 import { FAQ_DATA } from "@/assets/data/generic-array";
 import { COLORS } from "@/utils/enum";
-import { archivo, monument } from "@/utils/fonts";
+import { archivo } from "@/utils/fonts";
 import { Add } from "@mui/icons-material";
 import { Box, Container, Grid, Stack, Typography } from "@mui/material";
 import { AnimatePresence, motion } from "motion/react";
@@ -36,7 +36,7 @@ const FaqSection = ({ darkMode = false }: { darkMode?: boolean }) => {
             <Typography
               component="h2"
               sx={{
-                fontFamily: monument.style.fontFamily,
+                fontFamily: archivo.style.fontFamily,
                 fontSize: { xs: 30, sm: 38, md: 44 },
                 fontWeight: 700,
                 lineHeight: 1.08,

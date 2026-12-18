@@ -74,7 +74,7 @@ const AboutHeroSection = () => {
               <Typography
                 component="h1"
                 sx={{
-                  fontFamily: monument.style.fontFamily,
+                  fontFamily: archivo.style.fontFamily,
                   fontSize: { xs: 36, sm: 50, md: 64 },
                   fontWeight: 800,
                   lineHeight: 1.05,

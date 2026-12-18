@@ -3,7 +3,7 @@
 import bgImage1 from "@/homepage/best-service1.png";
 import bgImage2 from "@/homepage/best-service2.png";
 import { COLORS } from "@/utils/enum";
-import { kessel, monument } from "@/utils/fonts";
+import { archivo, kessel } from "@/utils/fonts";
 import { ArrowOutward } from "@mui/icons-material";
 import { Box, Button, Container, Grid, Stack, Typography } from "@mui/material";
 import { AnimatePresence, motion } from "motion/react";
@@ -114,7 +114,7 @@ const ServiceSection = ({ darkMode = false }: ServiceSectionProps) => {
           <Typography
             component="h2"
             sx={{
-              fontFamily: monument.style.fontFamily,
+              fontFamily: archivo.style.fontFamily,
               fontSize: { xs: 30, sm: 40, md: 50 },
               fontWeight: 800,
               lineHeight: 1.08,
@@ -220,7 +220,7 @@ const ServiceSection = ({ darkMode = false }: ServiceSectionProps) => {
 
                   <Typography
                     sx={{
-                      fontFamily: monument.style.fontFamily,
+                      fontFamily: archivo.style.fontFamily,
                       fontSize: { xs: 22, sm: 28, md: 32 },
                       fontWeight: 800,
                       lineHeight: 1.15,

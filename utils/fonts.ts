@@ -1,11 +1,11 @@
 import localFont from "next/font/local";
 import { Roboto } from "next/font/google";
 export const monument = localFont({
-  src: "../assets/fonts/MonumentExtended-Regular.otf",
+  src: "../assets/fonts/Archivo.ttf",
 });
 
 export const kessel = localFont({
-  src: "../assets/fonts/Kessel_105_W00_Book.ttf",
+  src: "../assets/fonts/Archivo.ttf",
 });
 
 export const archivo = localFont({
@@ -17,7 +17,7 @@ export const roboto = Roboto({
 });
 
 export const kessel_bold = localFont({
-  src: "../assets/fonts/font-bold.otf",
+  src: "../assets/fonts/Archivo.ttf",
   declarations: [
     {
       prop: "unicode-range",

@@ -69,7 +69,7 @@ const CompetitiveAdvantageSection = () => {
               <Typography
                 component="h2"
                 sx={{
-                  fontFamily: monument.style.fontFamily,
+                  fontFamily: archivo.style.fontFamily,
                   fontSize: { xs: 28, sm: 36, md: 44 },
                   fontWeight: 800,
                   lineHeight: 1.08,
