@@ -467,7 +467,24 @@ export const CONTACT_CARD_DATA: CONTACT_CARD_PROPS[] = [
   {
     img: location,
     heading: "Address",
-    description: "2nd Floor, D-320, Sector 63 Rd, Noida, Uttar Pradesh, India",
+    description: [
+      {
+        label: "HEADQUARTERS :",
+        value: "D-320, 2nd Floor, Sector-63, Noida - 201307, UP, IN",
+      },
+      {
+        label: "INDIA :",
+        value: "6WS8D, Mani Casadona, New Town, Kolkata - 700156, WB, IN",
+      },
+      {
+        label: "USA :",
+        value: "1034 Millhouse point way , Richmond - 77406 TX USA",
+      },
+      {
+        label: "SINGAPORE :",
+        value: "60 Paya Lebar Road, #11-53, Paya Lebar Square - 409051, Singapore",
+      },
+    ],
   },
   {
     img: phone,

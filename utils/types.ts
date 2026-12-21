@@ -149,7 +149,7 @@ export interface WORK_AT_DIGIXITO_CARD_PROPS {
 export interface CONTACT_CARD_PROPS {
   img: StaticImageData;
   heading: string;
-  description: string;
+  description: string | { label: string; value: string }[];
 }
 
 interface HERO_SECTION_DATA_PROPS {
