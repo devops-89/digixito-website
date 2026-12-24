@@ -40,7 +40,7 @@ const TeamCommitmentSection = () => {
         position: "relative",
         py: { xs: 9, md: 13 },
         backgroundColor: "transparent",
-        color: "#0B1219",
+        color: "#FFFFFF",
         borderBottom: HAIRLINE,
       }}
     >
@@ -94,7 +94,7 @@ const TeamCommitmentSection = () => {
                   fontSize: { xs: 28, sm: 38, md: 44 },
                   fontWeight: 800,
                   lineHeight: 1.1,
-                  color: "#0B1219",
+                  color: "#FFFFFF",
                   mb: 2.5,
                 }}
               >
@@ -113,7 +113,7 @@ const TeamCommitmentSection = () => {
                   fontFamily: archivo.style.fontFamily,
                   fontSize: { xs: 15, md: 16.5 },
                   lineHeight: 1.75,
-                  color: "#5A6672",
+                  color: "rgba(255, 255, 255, 0.72)",
                   maxWidth: 520,
                 }}
               >
@@ -182,7 +182,7 @@ const TeamCommitmentSection = () => {
                   fontFamily: archivo.style.fontFamily,
                   fontSize: 14,
                   lineHeight: 1.6,
-                  color: "#5A6672",
+                  color: "rgba(255, 255, 255, 0.72)",
                 }}
               >
                 {item.desc}

@@ -38,7 +38,7 @@ const CompetitiveAdvantageSection = () => {
         position: "relative",
         py: { xs: 9, md: 13 },
         backgroundColor: "transparent",
-        color: "#0B1219",
+        color: "#FFFFFF",
         borderTop: HAIRLINE,
       }}
     >
@@ -73,7 +73,7 @@ const CompetitiveAdvantageSection = () => {
                   fontSize: { xs: 28, sm: 36, md: 44 },
                   fontWeight: 800,
                   lineHeight: 1.08,
-                  color: "#0B1219",
+                  color: "#FFFFFF",
                   mb: 2.5,
                 }}
               >
@@ -91,17 +91,17 @@ const CompetitiveAdvantageSection = () => {
                   fontFamily: archivo.style.fontFamily,
                   fontSize: { xs: 15.5, md: 17 },
                   lineHeight: 1.75,
-                  color: "#5A6672",
+                  color: "rgba(255, 255, 255, 0.72)",
                   maxWidth: 520,
                   mb: 4,
                 }}
               >
                 Constantly believing in moving forward with our{" "}
-                <Box component="span" sx={{ color: "#0B1219", fontWeight: 600 }}>
+                <Box component="span" sx={{ color: "#FFFFFF", fontWeight: 600 }}>
                   out of the box thinking
                 </Box>{" "}
                 and sheer dedication, we give brands{" "}
-                <Box component="span" sx={{ color: "#0B1219", fontWeight: 600 }}>
+                <Box component="span" sx={{ color: "#FFFFFF", fontWeight: 600 }}>
                   an unique personality
                 </Box>{" "}
                 with competitive advantage.
@@ -113,7 +113,7 @@ const CompetitiveAdvantageSection = () => {
                 endIcon={<ArrowOutward />}
                 sx={{
                   backgroundColor: GOLD,
-                  color: "#0B1219",
+                  color: "#FFFFFF",
                   fontFamily: archivo.style.fontFamily,
                   fontWeight: 700,
                   fontSize: 14,
@@ -171,7 +171,7 @@ const CompetitiveAdvantageSection = () => {
                           fontFamily: archivo.style.fontFamily,
                           fontSize: { xs: 18, md: 20 },
                           fontWeight: 700,
-                          color: "#0B1219",
+                          color: "#FFFFFF",
                         }}
                       >
                         {item.title}

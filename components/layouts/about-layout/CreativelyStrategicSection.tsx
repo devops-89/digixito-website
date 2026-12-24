@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import { Box, Typography } from "@mui/material";
-import { motion } from "motion/react";
+import React, { useRef } from "react";
+import { Box, Container, Stack, Typography } from "@mui/material";
+import { motion, useScroll, useTransform } from "motion/react";
 import { COLORS } from "@/utils/enum";
 import { archivo } from "@/utils/fonts";
 
@@ -11,53 +11,125 @@ const GOLD = COLORS.PRIMARY;
 const HAIRLINE = "1px solid rgba(55, 158, 224, 0.16)";
 
 const CreativelyStrategicSection = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const rotateX = useTransform(scrollYProgress, [0, 0.5, 1], [32, 0, -24]);
+  const leftRotateY = useTransform(scrollYProgress, [0, 0.5, 1], [-18, 0, 14]);
+  const rightRotateY = useTransform(scrollYProgress, [0, 0.5, 1], [18, 0, -14]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.88, 1.04, 0.92]);
+  const starRotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
+  const opacity = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0.35, 1, 1, 0.35]);
+
   return (
     <Box
+      ref={sectionRef}
       sx={{
         position: "relative",
-        py: { xs: 5, md: 7 },
-        backgroundColor: "transparent",
-        color: "#0B1219",
+        py: { xs: 8, md: 12 },
+        background:
+          "linear-gradient(180deg, rgba(55, 158, 224, 0.04) 0%, rgba(255, 236, 68, 0.02) 100%)",
+        color: "#FFFFFF",
         borderTop: HAIRLINE,
         borderBottom: HAIRLINE,
+        perspective: "1000px",
         overflow: "hidden",
       }}
     >
-      <motion.div
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{ repeat: Infinity, duration: 22, ease: "linear" }}
-        style={{ display: "flex", width: "max-content", gap: "48px" }}
-      >
-        {[0, 1].map((i) => (
-          <Typography
-            key={i}
-            sx={{
-              fontFamily: archivo.style.fontFamily,
-              fontSize: { xs: 30, sm: 46, md: 62 },
-              fontWeight: 900,
-              letterSpacing: "-0.02em",
-              textTransform: "uppercase",
-              whiteSpace: "nowrap",
-              color: "#0B1219",
+      <Container maxWidth="lg">
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          alignItems="center"
+          justifyContent="center"
+          spacing={{ xs: 2.5, md: 5 }}
+          sx={{ textAlign: "center", transformStyle: "preserve-3d" }}
+        >
+          <motion.div
+            style={{
+              rotateX,
+              rotateY: leftRotateY,
+              scale,
+              opacity,
+              transformStyle: "preserve-3d",
             }}
           >
-            creatively{" "}
-            <Box component="span" sx={{ color: BRAND_BLUE }}>
-              strategic
-            </Box>{" "}
-            <Box component="span" sx={{ color: GOLD }}>
-              ✦
-            </Box>{" "}
-            strategically{" "}
-            <Box component="span" sx={{ color: GOLD }}>
-              creative
-            </Box>{" "}
-            <Box component="span" sx={{ color: BRAND_BLUE }}>
+            <Typography
+              sx={{
+                fontFamily: archivo.style.fontFamily,
+                fontSize: { xs: 30, sm: 42, md: 52 },
+                fontWeight: 900,
+                letterSpacing: "-0.02em",
+                textTransform: "uppercase",
+                lineHeight: 1.1,
+              }}
+            >
+              <Box
+                component="span"
+                sx={{
+                  color: "transparent",
+                  WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.55)",
+                }}
+              >
+                creatively{" "}
+              </Box>
+              <Box component="span" sx={{ color: BRAND_BLUE }}>
+                strategic
+              </Box>
+            </Typography>
+          </motion.div>
+
+          <motion.div style={{ rotate: starRotate, scale, opacity }}>
+            <Box
+              component="span"
+              sx={{
+                display: "inline-block",
+                color: GOLD,
+                fontSize: { xs: 24, md: 32 },
+                lineHeight: 1,
+              }}
+            >
               ✦
             </Box>
-          </Typography>
-        ))}
-      </motion.div>
+          </motion.div>
+
+          <motion.div
+            style={{
+              rotateX,
+              rotateY: rightRotateY,
+              scale,
+              opacity,
+              transformStyle: "preserve-3d",
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: archivo.style.fontFamily,
+                fontSize: { xs: 30, sm: 42, md: 52 },
+                fontWeight: 900,
+                letterSpacing: "-0.02em",
+                textTransform: "uppercase",
+                lineHeight: 1.1,
+              }}
+            >
+              <Box
+                component="span"
+                sx={{
+                  color: "transparent",
+                  WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.55)",
+                }}
+              >
+                strategically{" "}
+              </Box>
+              <Box component="span" sx={{ color: GOLD }}>
+                creative
+              </Box>
+            </Typography>
+          </motion.div>
+        </Stack>
+      </Container>
     </Box>
   );
 };

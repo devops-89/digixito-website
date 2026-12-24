@@ -22,59 +22,79 @@ const BrandStorySection = () => {
         position: "relative",
         py: { xs: 9, md: 13 },
         backgroundColor: "transparent",
-        color: "#0B1219",
+        color: COLORS.WHITE,
         borderTop: HAIRLINE,
       }}
     >
       <Container maxWidth="lg">
         {/* Header */}
-        <Box sx={{ mb: { xs: 5, md: 7 }, maxWidth: 720 }}>
-          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.5 }}>
+        <Box
+          sx={{
+            mb: { xs: 5, md: 7 },
+            maxWidth: 680,
+            mx: "auto",
+            textAlign: "center",
+          }}
+        >
+          <Box
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 1,
+              px: 2,
+              py: 0.6,
+              mb: 2.5,
+              borderRadius: "999px",
+              border: "1px solid rgba(55, 158, 224, 0.28)",
+              backgroundColor: "rgba(55, 158, 224, 0.08)",
+            }}
+          >
             <Box
               sx={{
-                width: 7,
-                height: 7,
+                width: 6,
+                height: 6,
                 borderRadius: "50%",
-                backgroundColor: GOLD,
+                backgroundColor: BRAND_BLUE,
               }}
             />
             <Typography
               sx={{
                 fontFamily: "monospace",
-                fontSize: 11.5,
+                fontSize: 11,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
-                color: GOLD,
+                color: BRAND_BLUE,
               }}
             >
-              Brand Leaders
+              Our Approach
             </Typography>
-          </Stack>
+          </Box>
 
           <Typography
             component="h2"
             sx={{
               fontFamily: archivo.style.fontFamily,
-              fontSize: { xs: 28, sm: 38, md: 48 },
+              fontSize: { xs: 34, sm: 46, md: 58 },
               fontWeight: 800,
-              lineHeight: 1.08,
-              letterSpacing: "-0.02em",
-              color: "#0B1219",
-              mb: 1.5,
+              lineHeight: 1.05,
+              letterSpacing: "-0.025em",
+              color: COLORS.WHITE,
+              mb: 2,
             }}
           >
-            We are a team of innovative{" "}
+            Innovative{" "}
             <Box component="span" sx={{ color: BRAND_BLUE }}>
-              brand leaders
+              Brand Leaders
             </Box>
           </Typography>
 
           <Typography
             sx={{
               fontFamily: archivo.style.fontFamily,
-              fontSize: { xs: 15, md: 16.5 },
-              color: "#5A6672",
+              fontSize: { xs: 15.5, md: 17 },
+              lineHeight: 1.65,
+              color: "rgba(255, 255, 255, 0.72)",
             }}
           >
             For a transversal management of your brand — combining strategy,
@@ -100,7 +120,13 @@ const BrandStorySection = () => {
         </Box>
 
         {/* Bottom Action Pills */}
-        <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap>
+        <Stack
+          direction="row"
+          spacing={2}
+          justifyContent="center"
+          flexWrap="wrap"
+          useFlexGap
+        >
           {ACTION_LINKS.map((action) => (
             <Button
               key={action.href}
@@ -123,8 +149,8 @@ const BrandStorySection = () => {
                       "&:hover": { backgroundColor: "#E5D530" },
                     }
                   : {
-                      borderColor: "rgba(255, 255, 255, 0.22)",
-                      color: "#0B1219",
+                      borderColor: "rgba(255, 255, 255, 0.25)",
+                      color: COLORS.WHITE,
                       fontFamily: archivo.style.fontFamily,
                       fontWeight: 600,
                       fontSize: 13.5,

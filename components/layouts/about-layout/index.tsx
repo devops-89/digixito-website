@@ -17,8 +17,8 @@ const AboutLayout = () => {
   return (
     <Box
       sx={{
-        backgroundColor: COLORS.WHITE,
-        color: "#0B1219",
+        backgroundColor: COLORS.BLACK,
+        color: COLORS.WHITE,
         minHeight: "100vh",
       }}
     >

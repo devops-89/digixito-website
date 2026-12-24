@@ -57,7 +57,7 @@ const BeamPillarCard = ({ item, index }: BeamPillarCardProps) => {
             p: { xs: 3.5, md: 4 },
             height: "100%",
             borderRadius: "16.5px",
-            backgroundColor: "#F8FAFC",
+            backgroundColor: "#0D131A",
             overflow: "hidden",
             zIndex: 1,
           }}
@@ -109,7 +109,7 @@ const BeamPillarCard = ({ item, index }: BeamPillarCardProps) => {
               fontWeight: 700,
               lineHeight: 1.3,
               letterSpacing: "-0.01em",
-              color: "#0B1219",
+              color: "#FFFFFF",
               mb: 1.5,
               position: "relative",
               zIndex: 1,
@@ -123,7 +123,7 @@ const BeamPillarCard = ({ item, index }: BeamPillarCardProps) => {
               fontFamily: archivo.style.fontFamily,
               fontSize: 14,
               lineHeight: 1.65,
-              color: "#5A6672",
+              color: "rgba(255, 255, 255, 0.72)",
               position: "relative",
               zIndex: 1,
             }}
