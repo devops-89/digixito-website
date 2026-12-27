@@ -12,26 +12,26 @@ import BrandStorySection from "./BrandStorySection";
 import CreativelyStrategicSection from "./CreativelyStrategicSection";
 import TeamCommitmentSection from "./TeamCommitmentSection";
 import CompetitiveAdvantageSection from "./CompetitiveAdvantageSection";
+import ScrollMorphParticles from "./components/ScrollMorphParticles";
 
 const AboutLayout = () => {
   return (
     <Box
       sx={{
-        backgroundColor: COLORS.BLACK,
-        color: COLORS.WHITE,
+        position: "relative",
+        backgroundColor: "#FAF9F6",
+        color: "#141413",
         minHeight: "100vh",
       }}
     >
-      <AboutHeroSection />
-      {/* <Ourvalues /> */}
-      <BrandStorySection />
-      <CreativelyStrategicSection />
-      <TeamCommitmentSection />
-      {/* <OurMission /> */}
-      <ServiceSection />
-      <FaqSection />
-      {/* <SecureConnect darkMode /> */}
-      <CompetitiveAdvantageSection />
+      <ScrollMorphParticles />
+      <Box sx={{ position: "relative", zIndex: 1 }}>
+        <AboutHeroSection />
+        <CreativelyStrategicSection />
+        <BrandStorySection />
+        <CompetitiveAdvantageSection />
+        <FaqSection />
+      </Box>
     </Box>
   );
 };
