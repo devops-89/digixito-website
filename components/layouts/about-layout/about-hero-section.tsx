@@ -151,7 +151,10 @@ const AboutHeroSection = () => {
 
           <Grid
             size={{ xs: 12, md: 5 }}
-            sx={{ minHeight: { xs: 280, sm: 330, md: 390 } }}
+            sx={{
+              display: { xs: "none", md: "block" },
+              minHeight: { md: 390 },
+            }}
           />
         </Grid>
       </Container>

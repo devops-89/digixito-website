@@ -272,10 +272,13 @@ const BrandStorySection = () => {
             </Stack>
           </Grid>
 
-          {/* Right Column: Spacer for Particle Slope Chart */}
+          {/* Right Column: Spacer for Particle Crowd */}
           <Grid
             size={{ xs: 12, md: 6.5 }}
-            sx={{ minHeight: { xs: 260, md: 360 } }}
+            sx={{
+              display: { xs: "none", md: "block" },
+              minHeight: { md: 360 },
+            }}
           />
         </Grid>
       </Container>

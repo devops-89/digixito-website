@@ -346,6 +346,7 @@ const ScrollMorphParticles = () => {
   return (
     <Box
       sx={{
+        display: { xs: "none", md: "block" },
         position: "fixed",
         inset: 0,
         pointerEvents: "none",
