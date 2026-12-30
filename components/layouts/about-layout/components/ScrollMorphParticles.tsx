@@ -7,6 +7,10 @@ interface Particle {
   // Current rendered position
   x: number;
   y: number;
+  // 3D Globe spherical coords
+  phi: number;
+  theta: number;
+  land: boolean;
   // Shape 0: Earth
   x0: number;
   y0: number;
@@ -113,47 +117,47 @@ const ScrollMorphParticles = () => {
         }
       }
 
-      // Sample "Man with Diary" silhouette for Shape 3 (right side)
+      // Sample "Stippled Crowd of People" silhouette for Shape 3 (right side, Anthropic-style)
       const scenePoints: { x: number; y: number }[] = [];
       if (octx) {
         octx.clearRect(0, 0, width, height);
         octx.fillStyle = "#000000";
-        const cx = width >= 900 ? width * 0.7 : width * 0.5;
-        const cy = height * 0.5;
-        const s = Math.min(width, height) * 0.0026;
+        const startX = width >= 900 ? width * 0.52 : width * 0.14;
+        const endX = width >= 900 ? width * 0.9 : width * 0.86;
+        const startY = height * 0.3;
+        const endY = height * 0.72;
+        const rows = 3;
+        const cols = width >= 900 ? 5 : 4;
+        const ps = Math.min(width, height) * 0.0022;
 
-        // Head
-        octx.beginPath();
-        octx.arc(cx - 28 * s, cy - 68 * s, 24 * s, 0, Math.PI * 2);
-        octx.fill();
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const px =
+              startX +
+              ((c + (r % 2 === 1 ? 0.45 : 0.15)) / cols) * (endX - startX);
+            const py = startY + ((r + 0.5) / rows) * (endY - startY);
 
-        // Torso / Shoulders
-        octx.beginPath();
-        octx.moveTo(cx - 78 * s, cy + 58 * s);
-        octx.quadraticCurveTo(cx - 74 * s, cy - 36 * s, cx - 28 * s, cy - 36 * s);
-        octx.quadraticCurveTo(cx + 16 * s, cy - 36 * s, cx + 22 * s, cy + 58 * s);
-        octx.closePath();
-        octx.fill();
+            // Head
+            octx.beginPath();
+            octx.arc(px, py - 24 * ps, 6.5 * ps, 0, Math.PI * 2);
+            octx.fill();
 
-        // Open Diary / Notebook held on the right
-        octx.save();
-        octx.translate(cx + 42 * s, cy + 4 * s);
-        octx.rotate(-0.14);
-        // Left page
-        octx.fillRect(-36 * s, -28 * s, 34 * s, 52 * s);
-        // Right page
-        octx.fillRect(2 * s, -28 * s, 34 * s, 52 * s);
-        octx.restore();
+            // Torso
+            octx.fillRect(px - 7 * ps, py - 16 * ps, 14 * ps, 22 * ps);
 
-        // Pen / Stylus
-        octx.save();
-        octx.translate(cx + 68 * s, cy - 18 * s);
-        octx.rotate(0.55);
-        octx.fillRect(-4 * s, -26 * s, 7 * s, 46 * s);
-        octx.restore();
+            // Legs
+            octx.fillRect(px - 6 * ps, py + 6 * ps, 5 * ps, 18 * ps);
+            octx.fillRect(px + 1 * ps, py + 6 * ps, 5 * ps, 18 * ps);
+
+            // Varied arm pose (waving or standing)
+            if ((r + c) % 3 === 0) {
+              octx.fillRect(px + 7 * ps, py - 22 * ps, 4 * ps, 14 * ps);
+            }
+          }
+        }
 
         const sData = octx.getImageData(0, 0, width, height).data;
-        const sStep = width >= 900 ? 4 : 3;
+        const sStep = width >= 900 ? 3 : 2;
         for (let py = 0; py < height; py += sStep) {
           for (let px = 0; px < width; px += sStep) {
             if (sData[(py * width + px) * 4 + 3] > 128) {
@@ -183,9 +187,6 @@ const ScrollMorphParticles = () => {
         const sx3d = Math.sin(phi) * Math.cos(theta);
         const sy3d = Math.cos(phi);
         const sz3d = Math.sin(phi) * Math.sin(theta);
-
-        // Only front hemisphere for crisp stippled globe
-        if (sz3d < -0.15) continue;
 
         const x0 = earthCx + sx3d * earthRadius;
         const y0 = earthCy + sy3d * earthRadius;
@@ -222,7 +223,7 @@ const ScrollMorphParticles = () => {
         // Shape 3: Two Men Working on Laptop (sampled silhouette)
         const sp =
           scenePoints.length > 0
-            ? scenePoints[(i * 11) % scenePoints.length]
+            ? scenePoints[Math.floor((i / COUNT) * scenePoints.length)]
             : { x: width * 0.7, y: height * 0.52 };
         const x3 = sp.x + (seededRandom(i * 29) - 0.5) * 2;
         const y3 = sp.y + (seededRandom(i * 31) - 0.5) * 2;
@@ -234,6 +235,9 @@ const ScrollMorphParticles = () => {
         particles.push({
           x: x0,
           y: y0,
+          phi,
+          theta,
+          land,
           x0,
           y0,
           x1,
@@ -255,8 +259,15 @@ const ScrollMorphParticles = () => {
     buildShapes();
     window.addEventListener("resize", buildShapes);
 
+    let rotAngle = 0;
+
     const render = () => {
       ctx.clearRect(0, 0, width, height);
+      rotAngle += 0.0035;
+
+      const earthRadius = Math.min(width, height) * 0.26;
+      const earthCx = width >= 900 ? width * 0.74 : width * 0.5;
+      const earthCy = height * 0.5;
 
       const scrollY = window.scrollY;
       const vh = Math.max(window.innerHeight, 1);
@@ -279,13 +290,22 @@ const ScrollMorphParticles = () => {
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        let tx = p.x0;
-        let ty = p.y0;
+
+        // Live 3D globe rotation
+        const rotTheta = p.theta + rotAngle;
+        const sx3d = Math.sin(p.phi) * Math.cos(rotTheta);
+        const sy3d = Math.cos(p.phi);
+        const sz3d = Math.sin(p.phi) * Math.sin(rotTheta);
+        const gx = earthCx + sx3d * earthRadius;
+        const gy = earthCy + sy3d * earthRadius;
+
+        let tx = gx;
+        let ty = gy;
         if (progress <= 1) {
           const t = progress;
           const split = Math.sin(t * Math.PI);
-          tx = p.x0 + (p.x2 - p.x0) * t + p.sx * split;
-          ty = p.y0 + (p.y2 - p.y0) * t + p.sy * split - exitScroll;
+          tx = gx + (p.x2 - gx) * t + p.sx * split;
+          ty = gy + (p.y2 - gy) * t + p.sy * split - exitScroll;
         } else {
           const t = progress - 1;
           const split = Math.sin(t * Math.PI);
@@ -297,7 +317,15 @@ const ScrollMorphParticles = () => {
         p.x += (tx - p.x) * 0.12;
         p.y += (ty - p.y) * 0.12;
 
-        ctx.globalAlpha = p.alpha * exitFade;
+        // Depth fade on back hemisphere when in globe mode
+        const depthAlpha =
+          progress < 0.35
+            ? sz3d < -0.1
+              ? 0.08
+              : (p.land ? 0.55 + sz3d * 0.4 : 0.2)
+            : p.alpha;
+
+        ctx.globalAlpha = depthAlpha * exitFade;
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
