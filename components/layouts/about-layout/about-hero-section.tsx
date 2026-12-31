@@ -80,7 +80,7 @@ const AboutHeroSection = () => {
     >
       <Container maxWidth="lg" sx={{ my: "auto" }}>
         <Grid container spacing={{ xs: 5, md: 7 }} alignItems="center">
-          <Grid size={{ xs: 12, md: 7 }}>
+          <Grid size={{ xs: 12, md: 7 }} sx={{ pr: { xs: 5, sm: 2, md: 0 } }}>
             <Typography
               sx={{
                 fontFamily: "monospace",
@@ -126,7 +126,7 @@ const AboutHeroSection = () => {
                   <Typography
                     sx={{
                       fontFamily: SERIF_FONT,
-                      fontSize: { xs: 22, sm: 27, md: 32 },
+                      fontSize: { xs: 19, sm: 26, md: 32 },
                       lineHeight: 1.38,
                       color: TEXT_CHARCOAL,
                       mb: 2,

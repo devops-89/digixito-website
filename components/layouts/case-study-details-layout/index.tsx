@@ -187,8 +187,13 @@ const CaseStudiesLayout = () => {
             >
               <Box
                 sx={{
-                  py: { xs: 3.5, md: 4.5 },
+                  py: { xs: 2, md: 4.5 },
+                  px: { xs: 2, md: 0 },
+                  my: { xs: 2, md: 0 },
+                  borderRadius: { xs: "16px", md: 0 },
+                  border: { xs: HAIRLINE, md: "none" },
                   borderBottom: HAIRLINE,
+                  backgroundColor: { xs: "#FAFBFD", md: "transparent" },
                   transition: "background-color 0.25s ease",
                   "&:hover": {
                     backgroundColor: "#FAFBFD",
@@ -276,8 +281,11 @@ const CaseStudiesLayout = () => {
                     </Typography>
                   </Grid>
 
-                  {/* Thumbnail + Arrow Button */}
-                  <Grid size={{ xs: 12, md: 3 }}>
+                  {/* Thumbnail + Arrow Button (full-width top image on mobile) */}
+                  <Grid
+                    size={{ xs: 12, md: 3 }}
+                    sx={{ order: { xs: -1, md: 3 } }}
+                  >
                     <Stack
                       direction="row"
                       alignItems="center"
@@ -287,9 +295,9 @@ const CaseStudiesLayout = () => {
                       <Box
                         sx={{
                           position: "relative",
-                          width: { xs: 140, md: 160 },
-                          height: { xs: 88, md: 100 },
-                          borderRadius: "10px",
+                          width: { xs: "100%", md: 160 },
+                          height: { xs: 185, sm: 220, md: 100 },
+                          borderRadius: { xs: "12px", md: "10px" },
                           overflow: "hidden",
                           border: HAIRLINE,
                           backgroundColor: "#F4F7FA",
@@ -306,7 +314,7 @@ const CaseStudiesLayout = () => {
                           height: 42,
                           borderRadius: "50%",
                           border: HAIRLINE,
-                          display: "flex",
+                          display: { xs: "none", md: "flex" },
                           alignItems: "center",
                           justifyContent: "center",
                           color: TEXT_DARK,
