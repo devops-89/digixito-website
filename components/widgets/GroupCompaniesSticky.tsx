@@ -22,7 +22,7 @@ const GroupCompaniesSticky = () => {
       {[
         {
           label: "Ecomguru",
-          href: "https://thecomguru.com",
+          href: "https://theecomguru.com",
           bg: "#379EE0",
           color: "#FFFFFF",
         },

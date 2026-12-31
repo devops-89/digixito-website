@@ -42,7 +42,8 @@ const ServicesCard: React.FC<ServicesCardProps> = ({
         justifyContent: "center",
         alignItems: "flex-start",
         textAlign: "left",
-        height: { lg: 400, xs: 200 },
+        height: { lg: 400, xs: "auto" },
+        minHeight: { lg: 400, xs: 240 },
         position: "relative",
       }}
     >

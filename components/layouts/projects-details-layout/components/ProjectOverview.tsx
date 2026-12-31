@@ -169,6 +169,21 @@ const ProjectOverview = ({
                       fill
                       style={{ objectFit: "cover" }}
                     />
+                  ) : item.url.endsWith(".mp4") ? (
+                    <video
+                      src={item.url}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      style={{
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                      }}
+                    />
                   ) : (
                     <iframe
                       src={item.url}

@@ -76,9 +76,9 @@ const ScrollMorphParticles = () => {
       const earthRadius =
         width >= 900
           ? Math.min(width, height) * 0.26
-          : Math.min(width, height) * 0.19;
+          : Math.min(width, height) * 0.3;
       const earthCx = width >= 900 ? width * 0.74 : width * 0.5;
-      const earthCy = width >= 900 ? height * 0.5 : height * 0.78;
+      const earthCy = width >= 900 ? height * 0.5 : height * 0.72;
 
       const netRadius = Math.min(width, height) * 0.21;
       const netCx = width >= 900 ? width * 0.27 : width * 0.5;
@@ -127,8 +127,8 @@ const ScrollMorphParticles = () => {
         octx.fillStyle = "#000000";
         const startX = width >= 900 ? width * 0.52 : width * 0.14;
         const endX = width >= 900 ? width * 0.9 : width * 0.86;
-        const startY = width >= 900 ? height * 0.3 : height * 0.65;
-        const endY = width >= 900 ? height * 0.72 : height * 0.92;
+        const startY = width >= 900 ? height * 0.3 : height * 0.79;
+        const endY = width >= 900 ? height * 0.72 : height * 0.96;
         const rows = 3;
         const cols = width >= 900 ? 5 : 4;
         const ps = Math.min(width, height) * 0.0022;
@@ -271,22 +271,16 @@ const ScrollMorphParticles = () => {
       const earthRadius =
         width >= 900
           ? Math.min(width, height) * 0.26
-          : Math.min(width, height) * 0.19;
+          : Math.min(width, height) * 0.3;
       const earthCx = width >= 900 ? width * 0.74 : width * 0.5;
-      const earthCy = width >= 900 ? height * 0.5 : height * 0.78;
+      const earthCy = width >= 900 ? height * 0.5 : height * 0.72;
 
       const scrollY = window.scrollY;
       const vh = Math.max(window.innerHeight, 1);
-      // Dwell at progress = 1 between 0.72*vh and 1.05*vh so text is razor-sharp
-      let progress = 0;
-      if (scrollY < vh * 0.72) {
-        progress = scrollY / (vh * 0.72);
-      } else if (scrollY <= vh * 1.05) {
-        progress = 1;
-      } else {
-        progress = 1 + Math.min((scrollY - vh * 1.05) / (vh * 0.4), 1);
-      }
-      const exitScroll = Math.max(0, scrollY - vh * 1.85);
+      // Dwell at progress = 1 once scrolled into BrandStorySection
+      const progress = Math.min(Math.max(scrollY / (vh * 1.15), 0), 1);
+      const exitStart = width >= 900 ? vh * 1.65 : vh * 0.45;
+      const exitScroll = Math.max(0, scrollY - exitStart);
       const exitFade = Math.max(0, 1 - exitScroll / (vh * 0.45));
 
       if (exitFade <= 0.01) {
@@ -310,13 +304,11 @@ const ScrollMorphParticles = () => {
         if (progress <= 1) {
           const t = progress;
           const split = Math.sin(t * Math.PI);
-          tx = gx + (p.x2 - gx) * t + p.sx * split;
-          ty = gy + (p.y2 - gy) * t + p.sy * split - exitScroll;
+          tx = gx + (p.x3 - gx) * t + p.sx * split;
+          ty = gy + (p.y3 - gy) * t + p.sy * split - exitScroll;
         } else {
-          const t = progress - 1;
-          const split = Math.sin(t * Math.PI);
-          tx = p.x2 + (p.x3 - p.x2) * t + p.sx * split;
-          ty = p.y2 + (p.y3 - p.y2) * t + p.sy * split - exitScroll;
+          tx = p.x3;
+          ty = p.y3 - exitScroll;
         }
 
         // Smooth lerp

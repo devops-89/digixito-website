@@ -3,7 +3,7 @@
 import { COLORS } from "@/utils/enum";
 import { kessel, monument } from "@/utils/fonts";
 import { WORK_CARD_PROPS } from "@/utils/types";
-import { Box, Container, Typography } from "@mui/material";
+import { Box, Container, Stack, Typography } from "@mui/material";
 import React from "react";
 
 interface WorkParallaxCardsProps {
@@ -120,11 +120,105 @@ const ParallaxCardSlide = ({
 
 const WorkParallaxCards = ({ data = [] }: WorkParallaxCardsProps) => {
   return (
-    <Box sx={{ position: "relative", width: "100%" }}>
-      {data.map((item, idx) => (
-        <ParallaxCardSlide key={item.number || idx} item={item} index={idx} />
-      ))}
-    </Box>
+    <>
+      {/* Desktop: Full-Screen Sticky Parallax Slides */}
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
+          display: { xs: "none", md: "block" },
+        }}
+      >
+        {data.map((item, idx) => (
+          <ParallaxCardSlide key={item.number || idx} item={item} index={idx} />
+        ))}
+      </Box>
+
+      {/* Mobile: Clean Stacked Cards */}
+      <Container
+        maxWidth="sm"
+        sx={{ display: { xs: "block", md: "none" }, px: 2 }}
+      >
+        <Stack spacing={2.5}>
+          {data.map((item, idx) => (
+            <Box
+              key={item.number || idx}
+              sx={{
+                borderRadius: "20px",
+                overflow: "hidden",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                backgroundColor: "#0B1118",
+              }}
+            >
+              <Box
+                sx={{
+                  position: "relative",
+                  height: 190,
+                  backgroundImage: `url(${item.img})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <Box
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    background:
+                      "linear-gradient(180deg, rgba(4,8,12,0.15) 0%, rgba(11,17,24,0.85) 100%)",
+                  }}
+                />
+                <Typography
+                  sx={{
+                    position: "absolute",
+                    top: 14,
+                    left: 16,
+                    fontFamily: "monospace",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    letterSpacing: "0.14em",
+                    color: "#379EE0",
+                    backgroundColor: "rgba(4, 8, 12, 0.72)",
+                    px: 1.25,
+                    py: 0.4,
+                    borderRadius: "999px",
+                    border: "1px solid rgba(55, 158, 224, 0.35)",
+                  }}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </Typography>
+              </Box>
+
+              <Box sx={{ p: 2.5 }}>
+                <Typography
+                  component="h3"
+                  sx={{
+                    color: COLORS.WHITE,
+                    fontFamily: monument.style.fontFamily,
+                    fontSize: 22,
+                    fontWeight: 800,
+                    lineHeight: 1.15,
+                    textTransform: "uppercase",
+                    mb: 1,
+                  }}
+                >
+                  {item.title}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "rgba(255, 255, 255, 0.78)",
+                    fontFamily: kessel.style.fontFamily,
+                    fontSize: 14.5,
+                    lineHeight: 1.55,
+                  }}
+                >
+                  {item.description}
+                </Typography>
+              </Box>
+            </Box>
+          ))}
+        </Stack>
+      </Container>
+    </>
   );
 };
 

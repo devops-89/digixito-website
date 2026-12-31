@@ -24,25 +24,42 @@ export const CreativeVideo = ({ creativeData }: any) => {
               sx={{
                 position: "relative",
                 width: "100%",
-                paddingTop: "42.85%", // 21:9 cinematic ratio approx
+                paddingTop: "42.85%", 
                 bgcolor: "#000",
                 overflow: "hidden",
               }}
             >
-              <iframe
-                src={getYoutubeEmbedUrl(creativeData.videoUrls[0])}
-                title="Cinematic Visual Moment"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "100%",
-                  height: "100%",
-                }}
-              />
+              {creativeData.videoUrls[0].endsWith(".mp4") ? (
+                <video
+                  src={creativeData.videoUrls[0]}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+              ) : (
+                <iframe
+                  src={getYoutubeEmbedUrl(creativeData.videoUrls[0])}
+                  title="Cinematic Visual Moment"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%",
+                  }}
+                />
+              )}
             </Box>
           ) : (
             <Container maxWidth="xl">
@@ -59,20 +76,37 @@ export const CreativeVideo = ({ creativeData }: any) => {
                         borderRadius: 2,
                       }}
                     >
-                      <iframe
-                        src={getYoutubeEmbedUrl(url)}
-                        title={`Cinematic Visual Moment ${index + 1}`}
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        style={{
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          width: "100%",
-                          height: "100%",
-                        }}
-                      />
+                      {url.endsWith(".mp4") ? (
+                        <video
+                          src={url}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          style={{
+                            position: "absolute",
+                            top: 0,
+                            left: 0,
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                          }}
+                        />
+                      ) : (
+                        <iframe
+                          src={getYoutubeEmbedUrl(url)}
+                          title={`Cinematic Visual Moment ${index + 1}`}
+                          frameBorder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          style={{
+                            position: "absolute",
+                            top: 0,
+                            left: 0,
+                            width: "100%",
+                            height: "100%",
+                          }}
+                        />
+                      )}
                     </Box>
                   </Grid>
                 ))}

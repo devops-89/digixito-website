@@ -46,7 +46,7 @@ export const PROJECT_DATA: BEST_WORK_CARD_PROPS[] = [
     challenges: "Capturing the authentic and gritty reality of truck drivers' lives while weaving a compelling narrative that aligns with JK Tyre's brand values.",
     strategy: "Produced a series of high-quality documentary-style films capturing the rollercoaster journey of long-time JK Tyre associates, celebrating their magical moments.",
     results: "Created a deeply emotional connection with the target audience, significantly increasing brand loyalty and engagement across digital platforms.",
-    videoUrl: "https://www.youtube.com/embed/F91vnolqrrg",
+    videoUrl: "https://up23onagldy9futl.public.blob.vercel-storage.com/sona1.mp4",
     industry: "Automotive",
     service: "Creative & Branding",
     skills: [{ label: "Graphic Works" }, { label: "Digital Marketing" }]

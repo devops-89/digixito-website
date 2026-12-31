@@ -5,7 +5,8 @@ import SecureConnect from "@/components/widgets/secure-connect";
 import SubFooter from "@/components/widgets/subfooter";
 import { useHomepageData } from "@/store/useHomepageData";
 import { COLORS } from "@/utils/enum";
-import { Box, useMediaQuery } from "@mui/material";
+import { Box, Container, Typography, useMediaQuery } from "@mui/material";
+import { monument } from "@/utils/fonts";
 import Aos from "aos";
 import { useEffect } from "react";
 import BestService from "./best-services";
@@ -50,6 +51,31 @@ const HomeLayouts = () => {
         <HowitWorks />
         {/* <BestWorks /> */}
         {/* <OurProjects darkMode /> */}
+        <Box
+          sx={{
+            backgroundColor: "#000000",
+            pt: { xs: 6, md: 10 },
+            pb: { xs: 1, md: 2 },
+            px: { xs: 2.5, sm: 4, md: "6.25%" },
+            textAlign: "left",
+          }}
+        >
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: monument.style.fontFamily,
+              fontSize: { xs: 30, sm: 38, md: 46 },
+              fontWeight: 800,
+              color: COLORS.WHITE,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            Our{" "}
+            <Box component="span" sx={{ color: "#379EE0" }}>
+              Curated Projects
+            </Box>
+          </Typography>
+        </Box>
         <RobinProjectsShowcase />
         <FaqSection darkMode />
         <SecureConnect darkMode={false} />

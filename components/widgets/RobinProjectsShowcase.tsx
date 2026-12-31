@@ -332,7 +332,6 @@ const RobinProjectsShowcase = () => {
         // Scroll runway on desktop so normal scrolling steps cleanly through all projects
         height: { xs: "auto", md: `${100 + Math.max(1, total - 1) * 44}vh` },
         backgroundColor: "#000000",
-        borderTop: "1px solid rgba(55, 158, 224, 0.18)",
         borderBottom: "1px solid rgba(55, 158, 224, 0.18)",
       }}
     >
@@ -342,13 +341,13 @@ const RobinProjectsShowcase = () => {
           position: { xs: "relative", md: "sticky" },
           top: 0,
           height: { xs: "auto", md: "100vh" },
-          minHeight: { xs: "100vh", md: "100vh" },
+          minHeight: { xs: "auto", md: "100vh" },
           width: "100%",
           overflow: "hidden",
           backgroundColor: "#000000",
           display: "flex",
           alignItems: "center",
-          py: { xs: 7, md: 0 },
+          py: { xs: 4, md: 0 },
         }}
       >
         {/* 1. BACK TITLE LAYER (Solid Fill — sits BEHIND the WebGL 3D card stack) */}
@@ -529,15 +528,26 @@ const RobinProjectsShowcase = () => {
             </Typography>
           </Stack>
 
-          {/* Mobile Card Showcase (Slide + Scale Transition on Mobile) */}
+          {/* Mobile Card Showcase (Swiper-style Touch Drag + Slide Transition on Mobile) */}
           <Box sx={{ display: { xs: "block", md: "none" }, mb: 3, pointerEvents: "auto" }}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeProject.slug || activeIndex}
-                initial={{ opacity: 0, x: 36, scale: 0.94 }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.25}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -45 || info.velocity.x < -300) {
+                    setActiveIndex((prev) => (prev + 1) % total);
+                  } else if (info.offset.x > 45 || info.velocity.x > 300) {
+                    setActiveIndex((prev) => (prev - 1 + total) % total);
+                  }
+                }}
+                initial={{ opacity: 0, x: 48, scale: 0.96 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -36, scale: 0.94 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, x: -48, scale: 0.96 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                style={{ touchAction: "pan-y", cursor: "grab" }}
               >
                 <Box
                   sx={{

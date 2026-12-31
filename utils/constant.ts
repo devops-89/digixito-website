@@ -450,6 +450,7 @@ export const OLD_PROJECTS_DATA: PROJECT_CARD_DATA_PROPS[] = [
         jktyre9,
       ],
       videoUrls: [
+        "https://up23onagldy9futl.public.blob.vercel-storage.com/sona1.mp4",
         "https://youtu.be/F91vnolqrrg?si=kQJ5Jknd_G5l5eI3",
         "https://youtu.be/1s-6PW8PV9E?si=Bo59hKFjek08iUCf",
       ],
@@ -482,6 +483,7 @@ export const OLD_PROJECTS_DATA: PROJECT_CARD_DATA_PROPS[] = [
               "Create films that would allow audiences to connect with their experiences and achievements.",
           },
         ],
+        
       },
     },
   },

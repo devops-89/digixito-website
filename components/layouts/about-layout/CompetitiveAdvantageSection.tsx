@@ -37,7 +37,7 @@ const CompetitiveAdvantageSection = () => {
       sx={{
         position: "relative",
         py: { xs: 9, md: 13 },
-        backgroundColor: "transparent",
+        backgroundColor: "#FAF9F6",
         color: "#141413",
         borderTop: HAIRLINE,
       }}
