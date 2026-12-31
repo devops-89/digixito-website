@@ -73,9 +73,12 @@ const ScrollMorphParticles = () => {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const earthRadius = Math.min(width, height) * 0.26;
+      const earthRadius =
+        width >= 900
+          ? Math.min(width, height) * 0.26
+          : Math.min(width, height) * 0.19;
       const earthCx = width >= 900 ? width * 0.74 : width * 0.5;
-      const earthCy = height * 0.5;
+      const earthCy = width >= 900 ? height * 0.5 : height * 0.78;
 
       const netRadius = Math.min(width, height) * 0.21;
       const netCx = width >= 900 ? width * 0.27 : width * 0.5;
@@ -124,8 +127,8 @@ const ScrollMorphParticles = () => {
         octx.fillStyle = "#000000";
         const startX = width >= 900 ? width * 0.52 : width * 0.14;
         const endX = width >= 900 ? width * 0.9 : width * 0.86;
-        const startY = height * 0.3;
-        const endY = height * 0.72;
+        const startY = width >= 900 ? height * 0.3 : height * 0.65;
+        const endY = width >= 900 ? height * 0.72 : height * 0.92;
         const rows = 3;
         const cols = width >= 900 ? 5 : 4;
         const ps = Math.min(width, height) * 0.0022;
@@ -265,9 +268,12 @@ const ScrollMorphParticles = () => {
       ctx.clearRect(0, 0, width, height);
       rotAngle += 0.0035;
 
-      const earthRadius = Math.min(width, height) * 0.26;
+      const earthRadius =
+        width >= 900
+          ? Math.min(width, height) * 0.26
+          : Math.min(width, height) * 0.19;
       const earthCx = width >= 900 ? width * 0.74 : width * 0.5;
-      const earthCy = height * 0.5;
+      const earthCy = width >= 900 ? height * 0.5 : height * 0.78;
 
       const scrollY = window.scrollY;
       const vh = Math.max(window.innerHeight, 1);
@@ -346,7 +352,6 @@ const ScrollMorphParticles = () => {
   return (
     <Box
       sx={{
-        display: { xs: "none", md: "block" },
         position: "fixed",
         inset: 0,
         pointerEvents: "none",

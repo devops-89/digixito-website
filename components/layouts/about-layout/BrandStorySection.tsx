@@ -276,8 +276,7 @@ const BrandStorySection = () => {
           <Grid
             size={{ xs: 12, md: 6.5 }}
             sx={{
-              display: { xs: "none", md: "block" },
-              minHeight: { md: 360 },
+              minHeight: { xs: 260, md: 360 },
             }}
           />
         </Grid>

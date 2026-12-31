@@ -15,42 +15,12 @@ const CreativelyStrategicSection = () => {
     <Box
       sx={{
         position: "relative",
-        minHeight: { xs: "auto", md: 360 },
-        py: { xs: 6, md: 0 },
-        px: { xs: 2, md: 0 },
+        minHeight: { xs: 220, md: 360 },
         background: "transparent",
         borderTop: HAIRLINE,
         borderBottom: HAIRLINE,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
       }}
-    >
-      <Typography
-        sx={{
-          display: { xs: "block", md: "none" },
-          fontFamily: archivo.style.fontFamily,
-          fontSize: 26,
-          fontWeight: 900,
-          textAlign: "center",
-          textTransform: "uppercase",
-          lineHeight: 1.35,
-          color: "#141413",
-        }}
-      >
-        Creatively{" "}
-        <Box component="span" sx={{ color: BRAND_BLUE }}>
-          Strategic
-        </Box>{" "}
-        <Box component="span" sx={{ color: "#2D8A5E" }}>
-          ✦
-        </Box>{" "}
-        Strategically{" "}
-        <Box component="span" sx={{ color: "#2D8A5E" }}>
-          Creative
-        </Box>
-      </Typography>
-    </Box>
+    />
   );
 };
 
