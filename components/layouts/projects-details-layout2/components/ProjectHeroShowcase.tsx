@@ -215,48 +215,85 @@ const ProjectHeroShowcase = ({
       </Container>
 
       {heroImage && (
-        <Box
-          ref={heroExpandRef}
-          sx={{
-            position: "relative",
-            width: "100%",
-            height: { xs: "145vh", md: "190vh" },
-            mt: { xs: 2, md: 3 },
-          }}
-        >
-          <Box
-            sx={{
-              position: "sticky",
-              top: 0,
-              height: "100vh",
-              width: "100%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              overflow: "hidden",
-            }}
+        <>
+          {/* Mobile: Clean Scale + Fade Reveal (no 145vh sticky crop) */}
+          <Container
+            maxWidth="sm"
+            sx={{ display: { xs: "block", md: "none" }, mt: 2 }}
           >
             <motion.div
-              style={{
-                width: heroWidth,
-                height: heroHeight,
-                borderRadius: heroRadius,
-                position: "relative",
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+            >
+              <Box
+                sx={{
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: "16 / 10",
+                  borderRadius: "14px",
+                  overflow: "hidden",
+                  backgroundColor: SURFACE_LIGHT,
+                }}
+              >
+                <Image
+                  src={heroImage}
+                  alt={title}
+                  fill
+                  priority
+                  sizes="94vw"
+                  style={{ objectFit: "cover", objectPosition: "center" }}
+                />
+              </Box>
+            </motion.div>
+          </Container>
+
+          {/* Desktop: Scroll-Driven Expandable Hero Showcase */}
+          <Box
+            ref={heroExpandRef}
+            sx={{
+              display: { xs: "none", md: "block" },
+              position: "relative",
+              width: "100%",
+              height: "190vh",
+              mt: 3,
+            }}
+          >
+            <Box
+              sx={{
+                position: "sticky",
+                top: 0,
+                height: "100vh",
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 overflow: "hidden",
-                backgroundColor: SURFACE_LIGHT,
               }}
             >
-              <Image
-                src={heroImage}
-                alt={title}
-                fill
-                priority
-                sizes="100vw"
-                style={{ objectFit: "cover", objectPosition: "center" }}
-              />
-            </motion.div>
+              <motion.div
+                style={{
+                  width: heroWidth,
+                  height: heroHeight,
+                  borderRadius: heroRadius,
+                  position: "relative",
+                  overflow: "hidden",
+                  backgroundColor: SURFACE_LIGHT,
+                }}
+              >
+                <Image
+                  src={heroImage}
+                  alt={title}
+                  fill
+                  priority
+                  sizes="100vw"
+                  style={{ objectFit: "cover", objectPosition: "center" }}
+                />
+              </motion.div>
+            </Box>
           </Box>
-        </Box>
+        </>
       )}
     </Box>
   );

@@ -142,13 +142,70 @@ const ServiceSection = ({ darkMode = false }: ServiceSectionProps) => {
           </Typography>
         </Box>
 
-        {/* Horizontal Pill Tabs */}
+        {/* Mobile: Compact 2-Column Service Tiles */}
+        <Box
+          sx={{
+            display: { xs: "grid", md: "none" },
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gap: 1.25,
+            mb: 3.5,
+          }}
+        >
+          {SERVICES.map((item, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <Box
+                key={item.num}
+                onClick={() => setActiveIdx(idx)}
+                sx={{
+                  gridColumn:
+                    idx === SERVICES.length - 1 ? "1 / -1" : "auto",
+                  p: 1.5,
+                  borderRadius: "12px",
+                  cursor: "pointer",
+                  border: isActive ? `1px solid ${item.accent}` : hairline,
+                  backgroundColor: isActive ? surface : "transparent",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "monospace",
+                    fontSize: 10.5,
+                    fontWeight: 700,
+                    color: isActive ? item.accent : textMuted,
+                    mb: 0.35,
+                  }}
+                >
+                  {item.num}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: archivo.style.fontFamily,
+                    fontSize: 13,
+                    fontWeight: isActive ? 700 : 500,
+                    lineHeight: 1.25,
+                    color: isActive
+                      ? item.accent
+                      : darkMode
+                        ? COLORS.WHITE
+                        : "#0B1219",
+                  }}
+                >
+                  {item.title}
+                </Typography>
+              </Box>
+            );
+          })}
+        </Box>
+
+        {/* Desktop: Horizontal Pill Tabs */}
         <Stack
           direction="row"
           spacing={1.25}
           flexWrap="wrap"
           useFlexGap
-          sx={{ mb: { xs: 4, md: 6 } }}
+          sx={{ display: { xs: "none", md: "flex" }, mb: 6 }}
         >
           {SERVICES.map((item, idx) => {
             const isActive = idx === activeIdx;

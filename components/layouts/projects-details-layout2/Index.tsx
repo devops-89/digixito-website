@@ -86,7 +86,7 @@ const Eyebrow = ({ label }: { label: string }) => (
     </Typography>
   </Stack>
 );
-
+  
 const ProjectDetailsLayout2 = () => {
   const { projectDetails } = useProjectDetailsStore();
   const heroExpandRef = useRef<HTMLDivElement | null>(null);

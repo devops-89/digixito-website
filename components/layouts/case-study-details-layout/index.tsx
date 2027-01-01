@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Box, Container, Grid, Stack, Typography } from "@mui/material";
+import { Box, Container, Grid, MenuItem, Select, Stack, Typography } from "@mui/material";
 import { ArrowOutward } from "@mui/icons-material";
 import { motion } from "motion/react";
 import Image from "next/image";
@@ -130,8 +130,51 @@ const CaseStudiesLayout = () => {
               merge strategy, design intelligence, and product engineering.
             </Typography>
 
-            {/* Category Filter Pills */}
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+            {/* Mobile: Clean Category Dropdown */}
+            <Box sx={{ display: { xs: "block", md: "none" }, pr: 4 }}>
+              <Select
+                fullWidth
+                size="small"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                sx={{
+                  borderRadius: "12px",
+                  fontFamily: archivo.style.fontFamily,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: TEXT_DARK,
+                  backgroundColor: "#FAFBFD",
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "rgba(11, 18, 25, 0.16)",
+                  },
+                  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                    borderColor: BRAND_BLUE,
+                  },
+                }}
+              >
+                {categories.map((cat) => (
+                  <MenuItem
+                    key={cat}
+                    value={cat}
+                    sx={{
+                      fontFamily: archivo.style.fontFamily,
+                      fontSize: 14,
+                    }}
+                  >
+                    {cat}
+                  </MenuItem>
+                ))}
+              </Select>
+            </Box>
+
+            {/* Desktop: Wrapped Category Filter Pills */}
+            <Stack
+              direction="row"
+              spacing={1}
+              flexWrap="wrap"
+              useFlexGap
+              sx={{ display: { xs: "none", md: "flex" } }}
+            >
               {categories.map((cat) => {
                 const isActive = cat === selectedCategory;
                 return (
@@ -139,6 +182,7 @@ const CaseStudiesLayout = () => {
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
                     sx={{
+                      flexShrink: 0,
                       px: 2.25,
                       py: 0.9,
                       borderRadius: "999px",
@@ -154,6 +198,7 @@ const CaseStudiesLayout = () => {
                         fontFamily: archivo.style.fontFamily,
                         fontSize: 13,
                         fontWeight: isActive ? 700 : 500,
+                        whiteSpace: "nowrap",
                         color: isActive ? BRAND_BLUE : TEXT_MUTED,
                       }}
                     >
