@@ -16,7 +16,7 @@ const CreativelyStrategicSection = () => {
       sx={{
         position: "relative",
         py: { xs: 6, md: 9 },
-        px: { xs: 2, md: 4 },
+        px: { xs: 5, md: 4 },
         backgroundColor: "#FAF9F6",
         borderTop: HAIRLINE,
         borderBottom: HAIRLINE,
@@ -28,21 +28,21 @@ const CreativelyStrategicSection = () => {
       <Typography
         sx={{
           fontFamily: archivo.style.fontFamily,
-          fontSize: { xs: 26, sm: 34, md: 44 },
+          fontSize: { xs: 22, sm: 34, md: 44 },
           fontWeight: 900,
           textAlign: "center",
           textTransform: "uppercase",
-          lineHeight: 1.3,
+          lineHeight: 1.35,
           color: "#141413",
         }}
       >
         Creatively{" "}
         <Box component="span" sx={{ color: BRAND_BLUE }}>
           Strategic
-        </Box>{" "}
-        <Box component="span" sx={{ color: "#2D8A5E" }}>
+        </Box>
+        <Box component="span" sx={{ display: { xs: "block", md: "inline" }, my: { xs: 0.5, md: 0 }, mx: { md: 1.5 }, color: "#2D8A5E" }}>
           ✦
-        </Box>{" "}
+        </Box>
         Strategically{" "}
         <Box component="span" sx={{ color: "#2D8A5E" }}>
           Creative
