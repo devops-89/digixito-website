@@ -110,8 +110,16 @@ const Header2 = () => {
     }, 200);
   };
 
-  const toggleMobileTab = (label: string) => {
-    setExpandedMobileTab((prev) => (prev === label ? null : label));
+  const toggleMobileTab = (label: string, targetEl?: HTMLElement | null) => {
+    setExpandedMobileTab((prev) => {
+      const next = prev === label ? null : label;
+      if (next && targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 180);
+      }
+      return next;
+    });
   };
 
   const toggleCategory = (heading: string) => {
@@ -488,6 +496,9 @@ const Header2 = () => {
           sx: {
             width: { xs: "100%", sm: 390, md: 430 },
             maxWidth: "100vw",
+            height: "100dvh",
+            maxHeight: "100dvh",
+            overflow: "hidden",
             background: "linear-gradient(180deg, #0e0f14 0%, #060608 100%)",
             color: COLORS.WHITE,
             display: "flex",
@@ -553,9 +564,12 @@ const Header2 = () => {
         <Box
           sx={{
             flexGrow: 1,
+            minHeight: 0,
             overflowY: "auto",
+            WebkitOverflowScrolling: "touch",
             px: { xs: 2, sm: 2.5 },
-            py: 2.5,
+            pt: 2.5,
+            pb: 8,
             display: "flex",
             flexDirection: "column",
             gap: 1,
@@ -594,7 +608,7 @@ const Header2 = () => {
                 >
                   {/* Accordion Tab Header */}
                   <Box
-                    onClick={() => toggleMobileTab(tab.label)}
+                    onClick={(e) => toggleMobileTab(tab.label, e.currentTarget)}
                     sx={{
                       display: "flex",
                       alignItems: "center",
@@ -637,7 +651,17 @@ const Header2 = () => {
 
                   {/* Sub-menu Content */}
                   <Collapse in={isTabExpanded} timeout="auto" unmountOnExit>
-                    <Box sx={{ px: 2, pb: 2, pt: 0.5, boxSizing: "border-box" }}>
+                    <Box
+                      sx={{
+                        px: 2,
+                        pb: 2,
+                        pt: 0.5,
+                        boxSizing: "border-box",
+                        maxHeight: "48vh",
+                        overflowY: "auto",
+                        WebkitOverflowScrolling: "touch",
+                      }}
+                    >
                       {tab.label === HEADER_TABS_DATA.WHAT_WE_OFFER ? (
                         // Nested Categories for What We Offer
                         <Stack spacing={1.2}>

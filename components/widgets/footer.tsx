@@ -12,7 +12,7 @@ import {
 import Image from "next/image";
 import React from "react";
 import logo_initial from "@/logo/Digixito_Logo.svg";
-import { LinkedIn, X, YouTube } from "@mui/icons-material";
+import { Facebook, LinkedIn, X, YouTube } from "@mui/icons-material";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -65,6 +65,11 @@ const SOCIAL_LINKS = [
     label: "LinkedIn",
     url: "https://www.linkedin.com/company/digixito/",
     Icon: LinkedIn,
+  },
+  {
+    label: "Facebook",
+    url: "https://www.facebook.com/Digixitomedia",
+    Icon: Facebook,
   },
 ];
 
